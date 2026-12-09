@@ -1,0 +1,8 @@
+Post DDN Segmentation VMP-to-VOI Conversion Settings
+
+Winner plus GM / WM boost method: 1
+  Boost WM over GM value:  0
+  Boost GM over CSF value: 0
+Winner plus GM / WM absolute threshold: 0
+  WM threshold: 0.1
+  GM threshold: 0.1

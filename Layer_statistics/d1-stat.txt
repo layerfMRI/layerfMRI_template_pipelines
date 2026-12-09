@@ -1,0 +1,9 @@
+###Parametric effects###
+            Estimate Std. Error  t value    Pr(>|t|)
+(Intercept) 11.86218   4.243363 2.795466 0.008567321
+
+###Nonlinear effects###
+                         edf   Ref.df        F      p-value
+s(layer)           1.0000765 1.000153 17.44397 0.0002034089
+s(layer):Condition 3.9749558 4.697123 56.23110 0.0000000000
+s(run)             0.9892165 1.000000 91.73441 0.0000000000

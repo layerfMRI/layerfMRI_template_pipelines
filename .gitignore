@@ -1,0 +1,14 @@
+# imaging data live on Dataverse, not in git
+*.nii
+*.nii.gz
+*.mgz
+*.dcm
+*.IMA
+*.vmr
+*.fmr
+*.stc
+*.vtc
+*.vmp
+*.v16
+*.zip
+.DS_Store
