@@ -49,9 +49,9 @@ The imaging data are **not** in this repository. Download them (CC0) from [Harva
 
 The three pipelines differ in almost every step: how they handle motion, which anatomical reference they use, whether they work in volume or surface space, and how they define cortical depth. Still, with careful processing they arrive at the same depth profiles: BOLD responses that increase toward the cortical surface, flatter VASO profiles without that superficial bias, and a post-stimulus undershoot dominated by superficial layers. You can reach the right answer with any of these tools if you know what each step does and check the results along the way.
 
-![BOLD depth profiles from the three pipelines](ohbm_abstract/figures/profile_figure_1000px.png)
+![Example images and BOLD depth profiles from the three pipelines](ohbm_abstract/figures/figure2_1000px.png)
 
-*BOLD depth profiles from each pipeline's own plot, each scaled by one factor to a common axis (units differ: % signal change, BrainVoyager map values, z). See `ohbm_abstract/figures/`.*
+*(A) Example images from each pipeline: anatomical reference, cortical depth definition and BOLD activation in the occipital lobe. (B) BOLD depth profiles from each pipeline's own plot, each scaled by one factor to a common axis (units differ: t-values in LayNii and BrainVoyager, z in FreeSurfer), with error bars of 15 % (systematic error across runs). See `ohbm_abstract/figures/`.*
 
 Practical lessons that came up in all three pipelines:
 
