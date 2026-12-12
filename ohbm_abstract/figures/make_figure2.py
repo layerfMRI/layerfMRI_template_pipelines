@@ -28,8 +28,11 @@ PANEL_KEY = {"laynii": "laynii", "brainvoyager": "bv", "freesurfer": "fs"}
 # short descriptions printed inside individual panels
 NOTES = {("laynii", "anat"): "T1-weighted EPI (VASO),\nsame distortions as fMRI",
          ("bv", "anat"): "new AI-based (DNN)\nsegmentation of MP2RAGE",
-         ("fs", "anat"): "white/pial surfaces: analysis\nruns entirely in surface space"}
-ROWS = [("anat", "Anatomical\nreference"), ("depth", "Cortical\ndepth"), ("act", "BOLD\nactivation")]
+         ("fs", "anat"): "white/pial surfaces: analysis\nruns entirely in surface space",
+         ("laynii", "depth"): "equivolume layers (LN2_LAYERS)\nin native EPI space",
+         ("bv", "depth"): "equivolume depth bins in V1\non a 0.3 mm grid",
+         ("fs", "depth"): "11 equidistant intermediate\nsurfaces (mris_expand)"}
+ROWS = [("anat", "Anatomical\nreference"), ("depth", "Exemplary\nlayerification"), ("act", "BOLD\nactivation")]
 
 data = {}
 with open(HERE / "profiles_digitised.csv") as f:

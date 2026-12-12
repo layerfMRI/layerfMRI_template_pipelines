@@ -51,7 +51,7 @@ The three pipelines differ in almost every step: how they handle motion, which a
 
 ![Example images and BOLD depth profiles from the three pipelines](ohbm_abstract/figures/figure2_1000px.png)
 
-*(A) Example images from each pipeline: anatomical reference, cortical depth definition and BOLD activation in the occipital lobe. (B) BOLD depth profiles from each pipeline's own plot, each scaled by one factor to a common axis (units differ: t-values in LayNii and BrainVoyager, z in FreeSurfer), with error bars of 15 % (systematic error across runs). See `ohbm_abstract/figures/`.*
+*(A) Example images from each pipeline: anatomical reference, exemplary layerification and BOLD activation in the occipital lobe. (B) BOLD depth profiles from each pipeline's own plot, each scaled by one factor to a common axis (units differ: t-values in LayNii and BrainVoyager, z in FreeSurfer), with error bars of 15 % (systematic error across runs). See `ohbm_abstract/figures/`.*
 
 Practical lessons that came up in all three pipelines:
 
