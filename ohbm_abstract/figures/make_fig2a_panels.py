@@ -19,14 +19,16 @@ DATA = Path(os.environ.get("TEMPLATE_LAYERIFICATION", HERE / "../../Layerificati
 ASPECT = 1.0  # width / height of every panel
 PX = 600
 
-def fit(img, box):
-    """Crop box (l,t,r,b) from img, pad/crop to ASPECT, resize to PX x PX/ASPECT."""
+ACT_ASPECT = 1.26  # activation row: wider panels, same posterior section in LayNii and BrainVoyager
+
+def fit(img, box, aspect=ASPECT):
+    """Crop box (l,t,r,b) from img, pad/crop to aspect, resize to PX x PX/aspect."""
     l, t, r, b = box
     cx, cy, w, h = (l + r) / 2, (t + b) / 2, r - l, b - t
-    if w / h > ASPECT: h = w / ASPECT
-    else: w = h * ASPECT
+    if w / h > aspect: h = w / aspect
+    else: w = h * aspect
     im = img.crop((int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2)))
-    return im.resize((PX, int(PX / ASPECT)), Image.LANCZOS)
+    return im.resize((PX, int(PX / aspect)), Image.LANCZOS)
 
 # ---- LayNii: render from data ------------------------------------------------
 z = 56
@@ -48,8 +50,9 @@ im = render("laynii_anat", (20, 880), (15, 875))
 fit(im, (0, 0, *im.size)).save(OUT / "laynii_anat.png")
 im = render("laynii_depth", (405, 485), (130, 210), np.ma.masked_where(L == 0, L), cmap="jet", vmin=1, vmax=7)
 fit(im, (0, 0, *im.size)).save(OUT / "laynii_depth.png")
-# activation: screenshot from R. Huber at the same slice as the BrainVoyager panel
-fit(Image.open(SRC / "laynii_act_screenshot.png").convert("RGB"), (165, 235, 470, 540)).save(OUT / "laynii_act.png")
+# activation: screenshot from R. Huber at the same slice as the BrainVoyager panel;
+# crop framed like the BrainVoyager crop relative to the brain (posterior lobe, lateral edges in view)
+fit(Image.open(SRC / "laynii_act_screenshot.png").convert("RGB"), (124, 225, 516, 536), ACT_ASPECT).save(OUT / "laynii_act.png")
 
 # ---- BrainVoyager: frames from Rainer's hands-on ------------------------------
 R = SRC / "rainer_hi"
@@ -65,11 +68,11 @@ def patch(im, rows=(), cols=(), boxes=()):
 bv = patch(Image.open(R / "r_01630.png").convert("RGB"), rows=[702], cols=[545])
 fit(bv, (470, 592, 683, 868)).save(OUT / "bv_anat.png")
 fit(Image.open(R / "r_08640.png").convert("RGB"), (980, 520, 1370, 900)).save(OUT / "bv_depth.png")
-fit(patch(Image.open(R / "r_04955.png").convert("RGB"), boxes=[(480, 555, 497, 578)]), (255, 525, 585, 845)).save(OUT / "bv_act.png")
+fit(patch(Image.open(R / "r_04955.png").convert("RGB"), boxes=[(480, 555, 497, 578)]), (267, 560, 597, 822), ACT_ASPECT).save(OUT / "bv_act.png")
 
 # ---- FreeSurfer: frames from Anna's hands-on ----------------------------------
 A = SRC / "anna_hi"
 fit(Image.open(A / "a_01440.png").convert("RGB"), (790, 300, 1200, 640)).save(OUT / "fs_anat.png")
 fit(Image.open(A / "a_03280.png").convert("RGB"), (905, 560, 1185, 775)).save(OUT / "fs_depth.png")
-fit(Image.open(A / "a_06438.png").convert("RGB"), (905, 430, 1300, 760)).save(OUT / "fs_act.png")
+fit(Image.open(A / "a_06438.png").convert("RGB"), (905, 430, 1300, 760), ACT_ASPECT).save(OUT / "fs_act.png")
 print("panels written to", OUT)

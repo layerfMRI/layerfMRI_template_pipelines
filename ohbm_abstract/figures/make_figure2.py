@@ -1,5 +1,5 @@
-"""Figure 2. A: example images from each pipeline (columns) for anatomy, cortical
-depth and BOLD activation (rows). B: BOLD depth profiles from each pipeline's own
+"""Figure 2. A: example images from each pipeline (columns) for anatomy, exemplary
+layerification and BOLD activation (rows). B (cross-pipeline results): BOLD depth profiles from each pipeline's own
 plot, scaled to a common axis (peak = 13), with
 15 % error bars (systematic error across runs) (see make_profile_figure.py).
 
@@ -32,7 +32,10 @@ NOTES = {("laynii", "anat"): "T1-weighted EPI (VASO),\nsame distortions as fMRI"
          ("laynii", "depth"): "equivolume layers (LN2_LAYERS)\nin native EPI space",
          ("bv", "depth"): "equivolume depth bins in V1\non a 0.3 mm grid",
          ("fs", "depth"): "11 equidistant intermediate\nsurfaces (mris_expand)"}
-ROWS = [("anat", "Anatomical\nreference"), ("depth", "Exemplary\nlayerification"), ("act", "BOLD\nactivation")]
+# (key, row label, panel width / height)
+ROWS = [("anat", "Anatomical\nreference", 1.0), ("depth", "Exemplary\nlayerification", 1.0),
+        ("act", "BOLD\nactivation", 1.26)]
+NOTES_TOP = {"anat"}  # rows whose notes sit at the top of the panel (keeps the anatomy visible)
 
 data = {}
 with open(HERE / "profiles_digitised.csv") as f:
@@ -45,34 +48,40 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 13,
                      "axes.edgecolor": MUTED, "axes.labelcolor": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED})
 
-W, H = 10.0, 13.6
+W, H = 10.0, 13.1
 fig = plt.figure(figsize=(W, H), dpi=100)
 left, right, colgap = 0.115, 0.985, 0.012
 cw = (right - left - 2 * colgap) / 3            # column width (figure fraction)
-ph = cw * W / H                                  # square image panels
-topA = 0.925
+ph = cw * W / H                                  # height of a square image panel
+topA = 1 - 0.075 * 13.6 / H                      # keep the header 1.02 in from the top
+rowy, y = [], topA
+for _, _, asp in ROWS:
+    y -= ph / asp; rowy.append(y); y -= 0.006
 for j, (name, who, col, unit, key) in enumerate(PIPES):
     x0 = left + j * (cw + colgap)
     fig.text(x0, topA + 0.032, name, color=col, fontsize=15, fontweight="bold")
     fig.text(x0, topA + 0.012, who, color=MUTED, fontsize=12)
-    for i, (r, label) in enumerate(ROWS):
-        y0 = topA - (i + 1) * ph - i * 0.006
-        ax = fig.add_axes([x0, y0, cw, ph]); ax.axis("off")
+    for i, (r, label, asp) in enumerate(ROWS):
+        y0, h = rowy[i], ph / asp
+        ax = fig.add_axes([x0, y0, cw, h]); ax.axis("off")
         ax.imshow(Image.open(PANELS / f"{PANEL_KEY[key]}_{r}.png"))
         note = NOTES.get((PANEL_KEY[key], r))
         if note:
-            ax.text(0.03, 0.03, note, transform=ax.transAxes, fontsize=11, color="white",
-                    va="bottom", ha="left", linespacing=1.15,
+            top = r in NOTES_TOP
+            ax.text(0.03, 0.97 if top else 0.03, note, transform=ax.transAxes, fontsize=11,
+                    color="white", va="top" if top else "bottom", ha="left", linespacing=1.15,
                     bbox=dict(boxstyle="round,pad=0.3", fc="black", ec="none", alpha=0.65))
         if j == 0:
-            fig.text(left - 0.012, y0 + ph / 2, label, ha="right", va="center", fontsize=13, color=INK)
-yA_bottom = topA - 3 * ph - 2 * 0.006
+            fig.text(left - 0.012, y0 + h / 2, label, ha="right", va="center", fontsize=13, color=INK)
+yA_bottom = rowy[-1]
 fig.text(0.012, topA + 0.032, "A", fontsize=20, fontweight="bold", va="bottom")
 
 # ---- B: profiles ----------------------------------------------------------
-pb_top = yA_bottom - 0.05
-pb_h = 0.17
-fig.text(0.012, pb_top + 0.005, "B", fontsize=20, fontweight="bold", va="bottom")
+pb_top = yA_bottom - 0.065 * 13.6 / H
+pb_h = 0.17 * 13.6 / H
+fig.text(0.012, pb_top + 0.012, "B", fontsize=20, fontweight="bold", va="bottom")
+fig.text(left, pb_top + 0.012, "Cross-pipeline results", fontsize=15, fontweight="bold",
+         color=INK, va="bottom")
 for j, (name, who, col, unit, key) in enumerate(PIPES):
     x0 = left + j * (cw + colgap)
     ax = fig.add_axes([x0 + 0.045, pb_top - pb_h, cw - 0.05, pb_h])
