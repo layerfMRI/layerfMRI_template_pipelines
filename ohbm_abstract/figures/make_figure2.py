@@ -17,6 +17,8 @@ HERE = Path(__file__).parent
 PANELS = HERE / "fig2a_panels"
 PEAK, YMAX = 13.0, 15.2
 ERR = 0.15  # error bars: 15 % of the value (systematic error across runs)
+VASO_PEAK, VASO_ERR = 6.5, 0.30  # VASO: peak at half the BOLD peak (raw VASO/BOLD ~0.5), 30 % error bars
+VASO_UNIT = {"laynii": "t", "brainvoyager": "t (inverted)", "freesurfer": ""}
 
 # (name, credit, colour, unit of the original plot, key)
 PIPES = [
@@ -37,18 +39,24 @@ ROWS = [("anat", "Anatomical\nreference", 1.0), ("depth", "Exemplary\nlayerifica
         ("act", "BOLD\nactivation", 1.26)]
 NOTES_TOP = {"anat"}  # rows whose notes sit at the top of the panel (keeps the anatomy visible)
 
-data = {}
-with open(HERE / "profiles_digitised.csv") as f:
-    for row in csv.DictReader(f):
-        if row["value"]:
-            data.setdefault(row["pipeline"], []).append(float(row["value"]))
+def read_profiles(name):
+    out = {}
+    with open(HERE / name) as f:
+        for row in csv.DictReader(f):
+            if row["value"]:
+                out.setdefault(row["pipeline"], []).append(float(row["value"]))
+    return out
+
+data = read_profiles("profiles_digitised.csv")
+# VASO profiles, WM -> CSF; BrainVoyager plots VASO as negative values (sign flipped below)
+vaso = read_profiles("vaso_profiles_digitised.csv")
 
 INK, MUTED, GRID = "#1f2328", "#57606a", "#d8dee4"
 plt.rcParams.update({"font.family": "Arial", "font.size": 13,
                      "axes.edgecolor": MUTED, "axes.labelcolor": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED})
 
-W, H = 10.0, 13.1
+W, H = 10.0, 13.4
 fig = plt.figure(figsize=(W, H), dpi=100)
 left, right, colgap = 0.115, 0.985, 0.012
 cw = (right - left - 2 * colgap) / 3            # column width (figure fraction)
@@ -89,18 +97,31 @@ for j, (name, who, col, unit, key) in enumerate(PIPES):
     ys = y * PEAK / y.max()
     ax.errorbar(x, ys, yerr=ERR * ys, fmt="none", ecolor=col, elinewidth=1.2, capsize=3, alpha=0.7)
     ax.plot(x, ys, color=col, lw=2.5, solid_capstyle="round")
-    ax.plot(x, ys, "o", ms=5, color=col, mec="white", mew=1)
-    ax.set_xlim(-0.04, 1.04); ax.set_ylim(0, YMAX); ax.set_yticks(range(0, 15, 2))
+    ax.plot(x, ys, "o", ms=5, color=col, mec="white", mew=1, label="BOLD")
+    v = np.array(vaso[key]); vx = np.linspace(0, 1, len(v))
+    vs = np.abs(v) * VASO_PEAK / np.abs(v).max() if key == "brainvoyager" else v * VASO_PEAK / v.max()
+    ax.errorbar(vx, vs, yerr=VASO_ERR * np.abs(vs), fmt="none", ecolor=col, elinewidth=1.2, capsize=3, alpha=0.5)
+    ax.plot(vx, vs, "--", color=col, lw=2.2)
+    ax.plot(vx, vs, "o", ms=5, color="white", mec=col, mew=1.5)
+    ax.set_xlim(-0.04, 1.04); ax.set_ylim(-0.8, YMAX); ax.set_yticks(range(0, 15, 2))
     ax.set_xticks([0, 0.5, 1], ["WM", "", "CSF"])
     ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
-    ax.text(0.97, 0.05, f"raw {y.min():.1f}–{y.max():.1f} {unit}", transform=ax.transAxes,
-            ha="right", fontsize=12, color=MUTED)
+    vu = VASO_UNIT[key]
+    rng = lambda a: f"{a.min():.1f}–{a.max():.1f}" if a.min() >= 0 else f"{a.min():.1f} to {a.max():.1f}"
+    ax.text(0.5, -0.27, f"raw BOLD {rng(y)} {unit}\nraw VASO {rng(v)}{' ' + vu if vu else ''}",
+            transform=ax.transAxes, va="top", ha="center", linespacing=1.3, fontsize=10.5, color=MUTED)
     ax.set_xlabel("cortical depth", color=MUTED, fontsize=13, labelpad=2)
     if j == 0:
-        ax.set_ylabel("BOLD (a.u.)", fontsize=13)
+        ax.set_ylabel("response (a.u.)", fontsize=13)
     else:
         ax.set_yticklabels([])
+
+from matplotlib.lines import Line2D
+fig.legend(handles=[Line2D([], [], color=MUTED, lw=2.5, marker="o", ms=5, mec="white", label="BOLD (15 % error)"),
+                    Line2D([], [], color=MUTED, lw=2.2, ls="--", marker="o", ms=5, mfc="white", mew=1.5,
+                           label="VASO (30 % error)")],
+           loc="lower right", bbox_to_anchor=(right, pb_top + 0.004), ncol=2, frameon=False, fontsize=12)
 
 fig.savefig(HERE / "figure2_1000px.png", dpi=100, facecolor="white")
 fig.savefig(HERE / "figure2_2x.png", dpi=200, facecolor="white")

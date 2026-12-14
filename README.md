@@ -51,7 +51,7 @@ The three pipelines differ in almost every step: how they handle motion, which a
 
 ![Example images and BOLD depth profiles from the three pipelines](ohbm_abstract/figures/figure2_1000px.png)
 
-*(A) Example images from each pipeline: anatomical reference, exemplary layerification and BOLD activation in the occipital lobe. (B) Cross-pipeline results: BOLD depth profiles from each pipeline's own plot, each scaled by one factor to a common axis (units differ: t-values in LayNii and BrainVoyager, z in FreeSurfer), with error bars of 15 % (systematic error across runs). See `ohbm_abstract/figures/`.*
+*(A) Example images from each pipeline: anatomical reference, exemplary layerification and BOLD activation in the occipital lobe. (B) Cross-pipeline results: BOLD (solid) and VASO (dashed) depth profiles from each pipeline's own plot, each scaled by one factor to a common axis (BOLD peak 13, VASO peak 6.5; units differ: t-values in LayNii and BrainVoyager, z in FreeSurfer; BrainVoyager plots VASO inverted). Error bars show systematic error across runs: 15 % for BOLD, 30 % for VASO. See `ohbm_abstract/figures/`.*
 
 Practical lessons that came up in all three pipelines:
 
