@@ -18,7 +18,6 @@ PANELS = HERE / "fig2a_panels"
 PEAK, YMAX = 13.0, 15.2
 ERR = 0.15  # error bars: 15 % of the value (systematic error across runs)
 VASO_PEAK, VASO_ERR = 6.5, 0.30  # VASO: peak at half the BOLD peak (raw VASO/BOLD ~0.5), 30 % error bars
-VASO_UNIT = {"laynii": "t", "brainvoyager": "t (inverted)", "freesurfer": ""}
 
 # (name, credit, colour, unit of the original plot, key)
 PIPES = [
@@ -56,7 +55,7 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 13,
                      "axes.edgecolor": MUTED, "axes.labelcolor": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED})
 
-W, H = 10.0, 13.4
+W, H = 10.0, 13.1
 fig = plt.figure(figsize=(W, H), dpi=100)
 left, right, colgap = 0.115, 0.985, 0.012
 cw = (right - left - 2 * colgap) / 3            # column width (figure fraction)
@@ -107,10 +106,6 @@ for j, (name, who, col, unit, key) in enumerate(PIPES):
     ax.set_xticks([0, 0.5, 1], ["WM", "", "CSF"])
     ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
-    vu = VASO_UNIT[key]
-    rng = lambda a: f"{a.min():.1f}–{a.max():.1f}" if a.min() >= 0 else f"{a.min():.1f} to {a.max():.1f}"
-    ax.text(0.5, -0.27, f"raw BOLD {rng(y)} {unit}\nraw VASO {rng(v)}{' ' + vu if vu else ''}",
-            transform=ax.transAxes, va="top", ha="center", linespacing=1.3, fontsize=10.5, color=MUTED)
     ax.set_xlabel("cortical depth", color=MUTED, fontsize=13, labelpad=2)
     if j == 0:
         ax.set_ylabel("response (a.u.)", fontsize=13)
