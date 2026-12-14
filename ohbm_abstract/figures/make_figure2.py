@@ -33,11 +33,11 @@ NOTES = {("laynii", "anat"): "T1-weighted EPI (VASO),\nsame distortions as fMRI"
          ("fs", "anat"): "white/pial surfaces: analysis\nruns entirely in surface space",
          ("laynii", "depth"): "equivolume layers (LN2_LAYERS)\nin native EPI space",
          ("bv", "depth"): "equivolume depth bins in V1\non a 0.3 mm grid",
-         ("fs", "depth"): "11 equidistant intermediate\nsurfaces (mris_expand)"}
+         ("fs", "depth"): "pial, intermediate and white\nsurfaces (mris_expand)"}
 # (key, row label, panel width / height)
 ROWS = [("anat", "Anatomical\nreference", 1.0), ("depth", "Exemplary\nlayerification", 1.0),
         ("act", "BOLD\nactivation", 1.26)]
-NOTES_TOP = {"anat"}  # rows whose notes sit at the top of the panel (keeps the anatomy visible)
+NOTES_TOP = {"anat", "depth"}  # rows whose notes sit at the top of the panel (keeps the anatomy visible)
 
 def read_profiles(name):
     out = {}
@@ -118,9 +118,9 @@ for j, (name, who, col, unit, key) in enumerate(PIPES):
         ax.set_yticklabels([])
 
 from matplotlib.lines import Line2D
-fig.legend(handles=[Line2D([], [], color=MUTED, lw=2.5, marker="o", ms=5, mec="white", label="BOLD (15 % error)"),
+fig.legend(handles=[Line2D([], [], color=MUTED, lw=2.5, marker="o", ms=5, mec="white", label="BOLD"),
                     Line2D([], [], color=MUTED, lw=2.2, ls="--", marker="o", ms=5, mfc="white", mew=1.5,
-                           label="VASO (30 % error)")],
+                           label="inverse VASO")],
            loc="lower right", bbox_to_anchor=(right, pb_top + 0.004), ncol=2, frameon=False, fontsize=12)
 
 fig.savefig(HERE / "figure2_1000px.png", dpi=100, facecolor="white")
