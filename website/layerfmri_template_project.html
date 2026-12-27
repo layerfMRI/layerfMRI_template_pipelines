@@ -1,70 +1,234 @@
-<!-- Draft for layerfmri.com (WordPress).
-     Paste into the block editor via ⋮ > Code editor, or into a "Custom HTML" block.
-     YouTube URLs on their own line become embeds automatically in the block editor. -->
+<!-- layerfmri.com post (WordPress block HTML), published as post 5517:
+     https://layerfmri.com/2026/12/27/rosettastone/ (short: layerfmri.com/rosettastone)
+     Title: Rosetta Stone of layer-fMRI analyses: Dataset resource with three open processing pipelines
+     Categories: field, tutorials. Figures: media IDs 5515 (pipelines) and 5516 (examples and profiles). -->
 
-<h2>One dataset, three pipelines: a common test bed for layer-fMRI analysis</h2>
+<!-- wp:paragraph -->
+<p>Layer-fMRI studies are growing rapidly. However, the methods are complex, study quality varies widely, and analyses are hard to compare, because every software package requires different inputs (whole-brain T1-weighted images, distortion-matched anatomy, ...) and makes different assumptions. Even experts may not appreciate all the differences. This has led to distracting discussions about analysis details, and about whether differences between studies reflect true neurophysiological effects or merely analysis choices.</p>
+<!-- /wp:paragraph -->
 
-<p>Layer-fMRI is growing quickly, and the quality of published analyses varies widely. Some of the variation comes from real methodological choices, but a lot of it comes from the fact that every analysis package expects different data and is taught with different examples. It has been hard to tell whether two studies disagree because of the brain or because of the pipeline.</p>
+<!-- wp:paragraph -->
+<p>So we asked experts to analyse the same representative layer-fMRI dataset with three independent pipelines: LayNii/AFNI, BrainVoyager and FreeSurfer. This serves as a <strong>“Rosetta Stone” of layer-fMRI analysis</strong>: the same data translated into three analysis languages, showing that different procedures yield the same result. And it is free training material for newcomers. All data, scripts, intermediate results and click-along video tutorials are openly available.</p>
+<!-- /wp:paragraph -->
 
-<p>To make this comparable, I collected a <strong>template dataset</strong> that every major layer-fMRI analysis approach can run on, and asked experts of the main software packages to analyse it. Each of them showed, step by step, how to get from the raw scanner data to cortical depth profiles with their own tools. They recorded click-along tutorials and shared their scripts and intermediate results. Everything is open.</p>
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
 
-<h3>Resources</h3>
+<!-- wp:image {"id":5515,"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig1_pipelines.png"><img src="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig1_pipelines.png" alt="" class="wp-image-5515"/></a><figcaption class="wp-element-caption">One template dataset, three parallel analysis pipelines. Rows show the processing stages and the choice each pipeline made; all three converge on cortical depth profiles.</figcaption></figure>
+<!-- /wp:image -->
 
-<ul>
-  <li><strong>Code, scan protocols and documentation:</strong> <a href="https://github.com/layerfMRI/layerfMRI_template_pipelines">github.com/layerfMRI/layerfMRI_template_pipelines</a></li>
-  <li><strong>Data</strong> (Harvard Dataverse, CC0): <a href="https://doi.org/10.7910/DVN/UPJZZS">doi.org/10.7910/DVN/UPJZZS</a></li>
-  <li><strong>Lecture:</strong> <a href="https://www.youtube.com/watch?v=d-WQmsbF1mo">layer-fMRI overview by Jon Polimeni</a></li>
-  <li><strong>Analysis videos:</strong> <a href="https://www.youtube.com/watch?v=kHWwG-Fol2U">LayNii/AFNI</a> (Renzo Huber), <a href="https://www.youtube.com/watch?v=jUY2ReXz3PQ">BrainVoyager</a> (Rainer Goebel), <a href="https://www.youtube.com/watch?v=ACMCMQadYaM">FreeSurfer</a> (Anna Blazejewska and Jonathan Polimeni)</li>
-  <li><strong>All lectures and videos:</strong> <a href="https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj">YouTube playlist</a></li>
-</ul>
+<!-- wp:paragraph -->
+<p><strong>Contributors:</strong> Renzo Huber, Alessandra Pizzuti, Anna I. Blazejewska, Omer Faruk Gulban, Lasse Knudsen, Luca Vizioli, Intan Low, Antonia Massmann, Tomoki Arichi, Jonathan R. Polimeni, Rainer Goebel</p>
+<!-- /wp:paragraph -->
 
-<h3>The data</h3>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Resources</h2>
+<!-- /wp:heading -->
 
-<ul>
-  <li><strong>Functional:</strong> SS-SI VASO and BOLD, 3D-EPI at 0.8 mm isotropic, 7T. Six runs of a flickering-checkerboard block design (29.5 s on, 29.5 s off) in visual cortex.</li>
-  <li><strong>Anatomical references:</strong> MP2RAGE (0.75 mm), MPRAGE at 0.75 and 0.8 mm with and without pTx, and a distortion-matched T1-weighted EPI ("T1234") with AP and PA phase encoding.</li>
-  <li><strong>Extras for advanced processing:</strong> reverse phase-encoding data, magnitude and phase images, and noise volumes for NORDIC denoising.</li>
-  <li><strong>Intermediate and final results</strong> from every pipeline: motion-corrected runs, activation maps, segmentations, layer files, profiles and statistics.</li>
-  <li><strong>Other datasets for comparison:</strong> 0.3 mm BOLD, 2D multiband, Philips and whole-brain VASO data.</li>
-</ul>
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Code, scan protocols and documentation (GitHub):</strong> <a href="https://github.com/layerfMRI/layerfMRI_template_pipelines">github.com/layerfMRI/layerfMRI_template_pipelines</a></li>
+<!-- /wp:list-item -->
 
+<!-- wp:list-item -->
+<li><strong>Data (Harvard Dataverse, CC0):</strong> <a href="https://doi.org/10.7910/DVN/UPJZZS">doi.org/10.7910/DVN/UPJZZS</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Click-along videos:</strong> <a href="https://www.youtube.com/watch?v=kHWwG-Fol2U">LayNii/AFNI</a> (Renzo Huber), <a href="https://www.youtube.com/watch?v=jUY2ReXz3PQ">BrainVoyager</a> (Rainer Goebel), <a href="https://www.youtube.com/watch?v=ACMCMQadYaM">FreeSurfer</a> (Anna Blazejewska and Jonathan Polimeni); all lectures and videos are in the <a href="https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj">YouTube playlist</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Background lecture:</strong> <a href="https://www.youtube.com/watch?v=d-WQmsbF1mo">layer-fMRI overview by Jon Polimeni</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Free BrainVoyager EDU version</strong> that works with this dataset: <a href="https://brainvoyager.com/downloads/brainvoyager/">brainvoyager.com/downloads</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Functional:</strong> SS-SI VASO and BOLD, 3D-EPI at 0.8 mm isotropic, 7T (24 slices, TE/TI/TR<sub>vol</sub> = 20/1193/1365 ms, GRAPPA 4). Six runs of a flickering-checkerboard block design (12 blocks of 29.5 s on/off) in primary visual cortex.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Anatomical references for every pipeline:</strong> MP2RAGE (0.75 mm), MPRAGE with and without pTx, a distortion-matched T1-weighted EPI (<a href="https://doi.org/10.1002/mrm.30480">T1234, Kan et al., 2025</a>) and reverse phase-encoding scans.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Extras for advanced processing:</strong> magnitude and phase images, and noise volumes for NORDIC denoising.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Intermediate and final results</strong> from every pipeline: motion-corrected runs, activation maps, segmentations, layer files, profiles and statistics.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Other datasets worth browsing:</strong> 0.3 mm BOLD, 2D multiband, Philips and whole-brain VASO data.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
 <p>The data are free to download under CC0: <a href="https://doi.org/10.7910/DVN/UPJZZS">doi.org/10.7910/DVN/UPJZZS</a>. The BrainVoyager files work with the free BrainVoyager EDU version.</p>
+<!-- /wp:paragraph -->
 
-<h3>The pipelines and the experts</h3>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Three pipelines, three experts</h2>
+<!-- /wp:heading -->
 
-<p><strong>LayNii and AFNI</strong> (Renzo Huber): motion correction with a slab-border mask, BOLD correction of VASO, GLM and model-free trial averages, manual rim drawing in the native EPI space, equivolume layering in LayNii, and layer statistics with AFNI's profile tracking analysis.</p>
+<!-- wp:paragraph -->
+<p><strong>LayNii and AFNI</strong> (Renzo Huber): slab-masked rigid motion correction, BOLD correction of VASO, GLM and model-free trial averages, manual rim definition in upsampled native EPI space (0.2 mm), equivolume layering, and layer profile statistics.</p>
+<!-- /wp:paragraph -->
 
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=kHWwG-Fol2U","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
 https://www.youtube.com/watch?v=kHWwG-Fol2U
+</div></figure>
+<!-- /wp:embed -->
 
-<p><strong>BrainVoyager</strong> (Rainer Goebel): deep-learning tissue segmentation of the MP2RAGE, across-run motion correction, distortion correction, boundary-based registration, and equivolume layering with depth grid lines in a 0.3 mm space.</p>
+<!-- wp:paragraph -->
+<p><strong>BrainVoyager</strong> (Rainer Goebel): deep-learning segmentation of the MP2RAGE, novel slab-optimized motion correction, top-up-like distortion correction, boundary-based registration, and equivolume layering with depth grid lines.</p>
+<!-- /wp:paragraph -->
 
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=jUY2ReXz3PQ","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
 https://www.youtube.com/watch?v=jUY2ReXz3PQ
+</div></figure>
+<!-- /wp:embed -->
 
-<p><strong>FreeSurfer</strong> (Anna Blazejewska and Jonathan Polimeni): high-resolution surface reconstruction, a family of intermediate surfaces between white matter and pial surface, boundary-based registration, projection of statistics onto each cortical depth without resampling the functional data, and intracortical smoothing.</p>
+<!-- wp:paragraph -->
+<p><strong>FreeSurfer and FSL</strong> (Anna Blazejewska and Jonathan Polimeni): high-resolution surface reconstruction, FSL GLM, boundary-based registration, projection of statistics onto each cortical depth without resampling the functional data, and intracortical smoothing.</p>
+<!-- /wp:paragraph -->
 
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=ACMCMQadYaM","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
 https://www.youtube.com/watch?v=ACMCMQadYaM
+</div></figure>
+<!-- /wp:embed -->
 
+<!-- wp:paragraph -->
 <p>For background, start with Jon Polimeni's overview lecture:</p>
+<!-- /wp:paragraph -->
 
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=d-WQmsbF1mo","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
 https://www.youtube.com/watch?v=d-WQmsbF1mo
+</div></figure>
+<!-- /wp:embed -->
 
-<p>All videos are in the <a href="https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj">2025 layer-fMRI educational workshop playlist</a>.</p>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Same data, same answer</h2>
+<!-- /wp:heading -->
 
-<h3>What we learned</h3>
+<!-- wp:paragraph -->
+<p>All pipelines detected robust BOLD and VASO responses in stimulated V1, with negative responses in the surround. The pipelines made different choices at nearly every step: run selection (one pipeline excluded the high-motion runs 1-2), anatomical reference, volume- versus surface-based depth definition, and layering scheme. Still, the three approaches produced consistent depth profiles: BOLD responses increased toward the pial surface, VASO profiles lacked this superficial bias, and the BOLD post-stimulus undershoot was dominated by superficial depths.</p>
+<!-- /wp:paragraph -->
 
-<p>The three pipelines differ in almost every step: how they handle motion, which anatomical reference they use, whether they work in volume or surface space, and how they define cortical depth. Still, with careful processing they arrive at the same depth profiles: BOLD responses that increase toward the cortical surface, flatter VASO profiles without that superficial bias, and a post-stimulus undershoot dominated by superficial layers. You can reach the right answer with any of these tools if you know what each step does and check the results along the way.</p>
+<!-- wp:image {"id":5516,"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig2_examples_profiles.png"><img src="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig2_examples_profiles.png" alt="" class="wp-image-5516"/></a><figcaption class="wp-element-caption">(A) Example images from each pipeline (columns): anatomical reference, exemplary layerification and BOLD activation in the occipital lobe. (B) Cross-pipeline results: BOLD (solid) and inverse VASO (dashed) depth profiles on a common axis (a.u.); error bars show systematic error across runs.</figcaption></figure>
+<!-- /wp:image -->
 
-<p>Some practical lessons came up in all three pipelines and in the panel discussion:</p>
+<!-- wp:paragraph -->
+<p>Because all intermediate results are shared, we could trace where the pipelines diverge: mainly in motion handling and registration, not in equivolume versus equidistant layering, which mattered little at 0.8 mm.</p>
+<!-- /wp:paragraph -->
 
-<ul>
-  <li>Look at your data before analysing it. In this dataset, the first two runs have more motion than the rest, and the experts handled this differently.</li>
-  <li>Always check the segmentation and the registration. Manual corrections are legitimate when they are documented and shared.</li>
-  <li>Show the raw single-condition profiles, not only derived or corrected ones.</li>
-  <li>At 0.8 mm, the choice between equivolume and equidistant layering matters much less than resolution, registration and segmentation quality.</li>
-</ul>
+<!-- wp:paragraph -->
+<p>Practical lessons that came up in all three pipelines:</p>
+<!-- /wp:paragraph -->
 
-<h3>How to use it</h3>
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Look at your data before analysing it. In this dataset, the first two runs have more motion than the rest, and the experts handled this differently.</li>
+<!-- /wp:list-item -->
 
-<p>Download the data, pick the software you use or want to learn, and follow the video with the scripts open. The numbered scripts in each folder run in order, and the intermediate files let you start at any step. If you are developing a new method, this dataset gives you a reference with known expected results from three independent pipelines.</p>
+<!-- wp:list-item -->
+<li>Always check the segmentation and the registration. Manual corrections are legitimate when they are documented and shared.</li>
+<!-- /wp:list-item -->
 
-<p>This project started with the third layer-fMRI hands-on course at CMRR in Minneapolis (October 2025), organised by Jonathan Polimeni, Luca Vizioli and me. Thanks to all the experts who shared their time and pipelines, and to Omer Faruk Gulban, Lasse Knudsen, Alessandra Pizzuti, Intan Low, Paul Taylor and Gang Chen for their help.</p>
+<!-- wp:list-item -->
+<li>Show the raw single-condition profiles, not only derived or corrected ones.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>At 0.8 mm, the choice between equivolume and equidistant layering matters much less than resolution, registration and segmentation quality.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What this resource is good for</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Educational resource:</strong> training material for newcomers, in their lab's favourite software tool.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>There are many good layer-fMRI analysis pipelines:</strong> this comparison shows that there is no such thing as a single “best practice”. All pipelines provided the same laminar result. This may help in rebuttals to reviewer #2, who wants things done their way.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Discussion platform for the real needs in layer-fMRI:</strong> agreement across three independent pipelines lets experts discuss good quality-control principles and develop artifact-hunting skills.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Towards a layer-fMRIPrep:</strong> the same dataset analysed by 7 expert labs allows the field, for the first time, to identify and address the main challenges towards a potential fMRIPrep-like pipeline for layer-fMRI.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to use it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Download the data, pick the software you use or want to learn, and follow the video with the scripts open. The numbered scripts in each folder run in order, and the intermediate files let you start at any step. If you are developing a new method, this dataset gives you a reference with known expected results from three independent pipelines. Developers of other layer-fMRI tools are welcome to contribute pipelines for the same data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Acknowledgements</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This project started with the third layer-fMRI hands-on course at CMRR in Minneapolis (October 2025), organised by Jonathan Polimeni, Luca Vizioli and Renzo Huber. Thanks to all the experts who shared their time and pipelines, and to Paul Taylor and Gang Chen for their help. Funding: 1R01CA296008-01A1, 2R01EY030434-06, P41EB030006, S10OD032125.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">References</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Huber L, et al. (2021). LayNii: A software suite for layer-fMRI. NeuroImage 237:118091.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Goebel R (2012). BrainVoyager: past, present, future. NeuroImage 62:748-756.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Fischl B (2012). FreeSurfer. NeuroImage 62:774-781.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Blazejewska AI, Fischl B, Wald LL, Polimeni JR (2019). Intracortical smoothing of small-voxel fMRI data can provide increased detection power without spatial resolution losses compared to conventional large-voxel fMRI data. NeuroImage 189:601-614.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Chen G, et al. (2021). Beyond linearity in neuroimaging: Capturing nonlinear relationships with application to longitudinal studies. NeuroImage 233:117891.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Vizioli L, et al. (2021). Lowering the thermal noise barrier in functional brain mapping with magnetic resonance imaging. Nature Communications 12:5181.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Kan C, Stirnberg R, Montequin M, Gulban OF, Morgan AT, Bandettini P, Huber L (2025). T1234: A distortion-matched structural scan solution to misregistration of high resolution fMRI data. Magnetic Resonance in Medicine. <a href="https://doi.org/10.1002/mrm.30480">https://doi.org/10.1002/mrm.30480</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

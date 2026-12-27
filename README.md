@@ -1,37 +1,41 @@
-# Peeling the cortex three ways
+# Rosetta Stone of layer-fMRI analyses
 
-**An open template for harmonized layer-fMRI analysis across software platforms**
+**Dataset resource with three open processing pipelines**
 
-Code, scan protocols and documentation for the layer-fMRI template dataset (7T VASO + BOLD, session 2025-02-19), analysed by experts of three widely used layer-fMRI software platforms.
+Code, scan protocols and documentation for the layer-fMRI template dataset (7T VASO + BOLD, session 2025-02-19), analysed independently by experts of three widely used layer-fMRI software platforms.
+
+Contributors: Renzo Huber, Alessandra Pizzuti, Anna I. Blazejewska, Omer Faruk Gulban, Lasse Knudsen, Luca Vizioli, Intan Low, Antonia Massmann, Tomoki Arichi, Jonathan R. Polimeni, Rainer Goebel
 
 ## Resources
 
 - **Code, scan protocols and documentation:** this repository
-- **Data** (Harvard Dataverse, CC0): [doi.org/10.7910/DVN/UPJZZS](https://doi.org/10.7910/DVN/UPJZZS)
-- **Lecture:** [layer-fMRI overview by Jon Polimeni](https://www.youtube.com/watch?v=d-WQmsbF1mo)
-- **Analysis videos:** [LayNii/AFNI](https://www.youtube.com/watch?v=kHWwG-Fol2U) (Renzo Huber), [BrainVoyager](https://www.youtube.com/watch?v=jUY2ReXz3PQ) (Rainer Goebel), [FreeSurfer](https://www.youtube.com/watch?v=ACMCMQadYaM) (Anna Blazejewska and Jonathan Polimeni)
-- **All lectures and videos:** [YouTube playlist](https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj)
-- **Project page:** [layerfmri.com](https://layerfmri.com)
+- **Data (Harvard Dataverse, CC0):** [doi.org/10.7910/DVN/UPJZZS](https://doi.org/10.7910/DVN/UPJZZS)
+- **Click-along videos:** [LayNii/AFNI](https://www.youtube.com/watch?v=kHWwG-Fol2U) (Renzo Huber), [BrainVoyager](https://www.youtube.com/watch?v=jUY2ReXz3PQ) (Rainer Goebel), [FreeSurfer](https://www.youtube.com/watch?v=ACMCMQadYaM) (Anna Blazejewska and Jonathan Polimeni); all lectures and videos are in the [YouTube playlist](https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj)
+- **Background lecture:** [layer-fMRI overview by Jon Polimeni](https://www.youtube.com/watch?v=d-WQmsbF1mo)
+- **Free BrainVoyager EDU version** that works with this dataset: [brainvoyager.com/downloads](https://brainvoyager.com/downloads/brainvoyager/)
+- **Project page:** [layerfmri.com/rosettastone](https://layerfmri.com/rosettastone/)
 
 ## Why this project
 
-Layer-fMRI is growing quickly, and the quality of published analyses varies widely. Some of the variation comes from real methodological choices, but a lot of it comes from the fact that every analysis package expects different data and is taught with different examples. It has been hard to tell whether two studies disagree because of the brain or because of the pipeline.
+Layer-fMRI studies are growing rapidly. However, the methods are complex, study quality varies widely, and analyses are hard to compare, because every software package requires different inputs (whole-brain T1-weighted images, distortion-matched anatomy, ...) and makes different assumptions. Even experts may not appreciate all the differences. This has led to distracting discussions about analysis details, and about whether differences between studies reflect true neurophysiological effects or merely analysis choices.
 
-To make this comparable, we collected a **template dataset** that every major layer-fMRI analysis approach can run on, and asked experts of the main software packages to analyse it. Each of them showed, step by step, how to get from the raw scanner data to cortical depth profiles with their own tools. They recorded click-along tutorials and shared their scripts and intermediate results. Everything is open.
+So we asked experts to analyse the same representative layer-fMRI dataset with three independent pipelines: LayNii/AFNI, BrainVoyager and FreeSurfer. This serves as a **“Rosetta Stone” of layer-fMRI analysis**: the same data translated into three analysis languages, showing that different procedures yield the same result. And it is free training material for newcomers. All data, scripts, intermediate results and click-along video tutorials are openly available.
 
 ![One template dataset, three expert pipelines](ohbm_abstract/figures/pipeline_figure_1000px.png)
 
+*One template dataset, three parallel analysis pipelines. Rows show the processing stages and the choice each pipeline made; all three converge on cortical depth profiles.*
+
 ## The data
 
-- **Functional:** SS-SI VASO and BOLD, 3D-EPI at 0.8 mm isotropic, 7T. Six runs of a flickering-checkerboard block design (29.5 s on, 29.5 s off) in visual cortex.
-- **Anatomical references:** MP2RAGE (0.75 mm), MPRAGE at 0.75 and 0.8 mm with and without pTx, and a distortion-matched T1-weighted EPI ("T1234") with AP and PA phase encoding.
-- **Extras for advanced processing:** reverse phase-encoding data, magnitude and phase images, and noise volumes for NORDIC denoising.
+- **Functional:** SS-SI VASO and BOLD, 3D-EPI at 0.8 mm isotropic, 7T (24 slices, TE/TI/TRvol = 20/1193/1365 ms, GRAPPA 4). Six runs of a flickering-checkerboard block design (12 blocks of 29.5 s on/off) in primary visual cortex.
+- **Anatomical references for every pipeline:** MP2RAGE (0.75 mm), MPRAGE with and without pTx, a distortion-matched T1-weighted EPI ([T1234, Kan et al., 2025](https://doi.org/10.1002/mrm.30480)) and reverse phase-encoding scans.
+- **Extras for advanced processing:** magnitude and phase images, and noise volumes for NORDIC denoising.
 - **Intermediate and final results** from every pipeline: motion-corrected runs, activation maps, segmentations, layer files, profiles and statistics.
-- **Other datasets for comparison:** 0.3 mm BOLD, 2D multiband, Philips and whole-brain VASO data.
+- **Other datasets worth browsing:** 0.3 mm BOLD, 2D multiband, Philips and whole-brain VASO data.
 
 The imaging data are **not** in this repository. Download them (CC0) from [Harvard Dataverse](https://doi.org/10.7910/DVN/UPJZZS). The folder names here match the dataset folders, so scripts can be copied next to the data. The BrainVoyager files work with the free BrainVoyager EDU version.
 
-## The pipelines and the experts
+## Three pipelines, three experts
 
 | Pipeline | Expert | Video | Folders here |
 |---|---|---|---|
@@ -39,19 +43,21 @@ The imaging data are **not** in this repository. Download them (CC0) from [Harva
 | BrainVoyager | Rainer Goebel | [watch](https://www.youtube.com/watch?v=jUY2ReXz3PQ) | `Brain_Voyager/` (protocol and design files; the analysis itself is done in the BrainVoyager GUI) |
 | FreeSurfer + FSL | Anna Blazejewska, Jonathan Polimeni | [watch](https://www.youtube.com/watch?v=ACMCMQadYaM) | `Freesurfer/scripts/` |
 
-**LayNii and AFNI:** motion correction with a slab-border mask, BOLD correction of VASO, GLM and model-free trial averages, manual rim drawing in the native EPI space, equivolume layering in LayNii, and layer statistics with AFNI's profile tracking analysis.
+**LayNii and AFNI** (Renzo Huber): slab-masked rigid motion correction, BOLD correction of VASO, GLM and model-free trial averages, manual rim definition in upsampled native EPI space (0.2 mm), equivolume layering, and layer profile statistics.
 
-**BrainVoyager:** deep-learning tissue segmentation of the MP2RAGE, across-run motion correction, distortion correction, boundary-based registration, and equivolume layering with depth grid lines in a 0.3 mm space.
+**BrainVoyager** (Rainer Goebel): deep-learning segmentation of the MP2RAGE, novel slab-optimized motion correction, top-up-like distortion correction, boundary-based registration, and equivolume layering with depth grid lines.
 
-**FreeSurfer:** high-resolution surface reconstruction, a family of intermediate surfaces between white matter and pial surface, boundary-based registration, projection of statistics onto each cortical depth without resampling the functional data, and intracortical smoothing.
+**FreeSurfer and FSL** (Anna Blazejewska and Jonathan Polimeni): high-resolution surface reconstruction, FSL GLM, boundary-based registration, projection of statistics onto each cortical depth without resampling the functional data, and intracortical smoothing.
 
-## What we learned
+## Same data, same answer
 
-The three pipelines differ in almost every step: how they handle motion, which anatomical reference they use, whether they work in volume or surface space, and how they define cortical depth. Still, with careful processing they arrive at the same depth profiles: BOLD responses that increase toward the cortical surface, flatter VASO profiles without that superficial bias, and a post-stimulus undershoot dominated by superficial layers. You can reach the right answer with any of these tools if you know what each step does and check the results along the way.
+All pipelines detected robust BOLD and VASO responses in stimulated V1, with negative responses in the surround. The pipelines made different choices at nearly every step: run selection (one pipeline excluded the high-motion runs 1-2), anatomical reference, volume- versus surface-based depth definition, and layering scheme. Still, the three approaches produced consistent depth profiles: BOLD responses increased toward the pial surface, VASO profiles lacked this superficial bias, and the BOLD post-stimulus undershoot was dominated by superficial depths.
 
-![Example images and BOLD depth profiles from the three pipelines](ohbm_abstract/figures/figure2_1000px.png)
+Because all intermediate results are shared, we could trace where the pipelines diverge: mainly in motion handling and registration, not in equivolume versus equidistant layering, which mattered little at 0.8 mm.
 
-*(A) Example images from each pipeline: anatomical reference, exemplary layerification and BOLD activation in the occipital lobe. (B) Cross-pipeline results: BOLD (solid) and inverse VASO (dashed) depth profiles from each pipeline's own plot, each scaled by one factor to a common axis (BOLD peak 13, VASO peak 6.5; units differ: t-values in LayNii and BrainVoyager, z in FreeSurfer; BrainVoyager plots VASO inverted). Error bars show systematic error across runs: 15 % for BOLD, 30 % for VASO. See `ohbm_abstract/figures/`.*
+![Example images and depth profiles from the three pipelines](ohbm_abstract/figures/figure2_1000px.png)
+
+*(A) Example images from each pipeline (columns): anatomical reference, exemplary layerification and BOLD activation in the occipital lobe. (B) Cross-pipeline results: BOLD (solid) and inverse VASO (dashed) depth profiles on a common axis (a.u.); error bars show systematic error across runs. Each profile is scaled by one factor to a common axis (BOLD peak 13, VASO peak 6.5; units differ: t-values in LayNii and BrainVoyager, z in FreeSurfer; BrainVoyager plots VASO inverted). Error bars: 15 % for BOLD, 30 % for VASO. See `ohbm_abstract/figures/`.*
 
 Practical lessons that came up in all three pipelines:
 
@@ -59,6 +65,13 @@ Practical lessons that came up in all three pipelines:
 - Always check the segmentation and the registration. Manual corrections are legitimate when they are documented and shared.
 - Show the raw single-condition profiles, not only derived or corrected ones.
 - At 0.8 mm, the choice between equivolume and equidistant layering matters much less than resolution, registration and segmentation quality.
+
+## What this resource is good for
+
+- **Educational resource:** training material for newcomers, in their lab's favourite software tool.
+- **There are many good layer-fMRI analysis pipelines:** this comparison shows that there is no such thing as a single “best practice”. All pipelines provided the same laminar result. This may help in rebuttals to reviewer #2, who wants things done their way.
+- **Discussion platform for the real needs in layer-fMRI:** agreement across three independent pipelines lets experts discuss good quality-control principles and develop artifact-hunting skills.
+- **Towards a layer-fMRIPrep:** the same dataset analysed by 7 expert labs allows the field, for the first time, to identify and address the main challenges towards a potential fMRIPrep-like pipeline for layer-fMRI.
 
 ## How to use it
 
@@ -75,13 +88,13 @@ Download the data, pick the software you use or want to learn, and follow the vi
 - `Freesurfer/scripts/`: FreeSurfer pipeline (not yet in the Dataverse release). See its README.
 - `archive/`: earlier versions of the LayNii/AFNI scripts, superseded by `VASOplus_BOLD_across_runs/`. They still contain the GLM onset typo.
 - `ohbm_abstract/`: OHBM abstract draft and the scripts that make the pipeline and profile figures. `ohbm_abstract_body.txt` is an early draft.
-- `website/`: the project description for layerfmri.com (WordPress HTML).
+- `website/`: the layerfmri.com post for this project (WordPress block HTML), published at [layerfmri.com/rosettastone](https://layerfmri.com/rosettastone/).
 
 `VASOplus_BOLD_across_runs/NIFTI_NORDIC.m` is the NORDIC denoising code by Steen Moeller (CMRR), included as shared in the dataset release. See https://github.com/SteenMoeller/NORDIC_Raw for the current version and its license.
 
 ## Acknowledgements
 
-This project started with the third layer-fMRI hands-on course at CMRR in Minneapolis (October 2025), organised by Jonathan Polimeni, Luca Vizioli and Renzo Huber. Thanks to all the experts who shared their time and pipelines, and to Omer Faruk Gulban, Lasse Knudsen, Alessandra Pizzuti, Intan Low, Paul Taylor and Gang Chen for their help.
+This project started with the third layer-fMRI hands-on course at CMRR in Minneapolis (October 2025), organised by Jonathan Polimeni, Luca Vizioli and Renzo Huber. Thanks to all the experts who shared their time and pipelines, and to Paul Taylor and Gang Chen for their help. Funding: 1R01CA296008-01A1, 2R01EY030434-06, P41EB030006, S10OD032125.
 
 ## License
 
