@@ -40,7 +40,7 @@ The imaging data are **not** in this repository. Download them (CC0) from [Harva
 | Pipeline | Expert | Video | Folders here |
 |---|---|---|---|
 | LayNii + AFNI | Renzo Huber | [watch](https://www.youtube.com/watch?v=kHWwG-Fol2U) | [`LayNii/`](LayNii/README.md) |
-| BrainVoyager | Rainer Goebel | [watch](https://www.youtube.com/watch?v=jUY2ReXz3PQ) | `Brain_Voyager/` (protocol and design files; the analysis itself is done in the BrainVoyager GUI) |
+| BrainVoyager | Rainer Goebel | [watch](https://www.youtube.com/watch?v=jUY2ReXz3PQ) | [`Brain_Voyager/`](Brain_Voyager/README.md) (step-by-step manual with screenshots; the analysis is done in the BrainVoyager GUI) |
 | FreeSurfer + FSL | Anna Blazejewska, Jonathan Polimeni | [watch](https://www.youtube.com/watch?v=ACMCMQadYaM) | [`Freesurfer/`](Freesurfer/README.md) |
 
 **LayNii and AFNI** (Renzo Huber): slab-masked rigid motion correction, BOLD correction of VASO, GLM and model-free trial averages, manual rim definition in upsampled native EPI space (0.2 mm), equivolume layering, and layer profile statistics.
