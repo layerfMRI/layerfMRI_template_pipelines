@@ -33,15 +33,15 @@ So we asked experts to analyse the same representative layer-fMRI dataset with t
 - **Intermediate and final results** from every pipeline: motion-corrected runs, activation maps, segmentations, layer files, profiles and statistics.
 - **Other datasets worth browsing:** 0.3 mm BOLD, 2D multiband, Philips and whole-brain VASO data.
 
-The imaging data are **not** in this repository. Download them (CC0) from [Harvard Dataverse](https://doi.org/10.7910/DVN/UPJZZS). The folder names here match the dataset folders, so scripts can be copied next to the data. The BrainVoyager files work with the free BrainVoyager EDU version.
+The imaging data are **not** in this repository. Download them (CC0) from [Harvard Dataverse](https://doi.org/10.7910/DVN/UPJZZS). The `README.md` of each pipeline lists the files it needs and the folder layout. The BrainVoyager files work with the free BrainVoyager EDU version.
 
 ## Three pipelines, three experts
 
 | Pipeline | Expert | Video | Folders here |
 |---|---|---|---|
-| LayNii + AFNI | Renzo Huber | [watch](https://www.youtube.com/watch?v=kHWwG-Fol2U) | `data_from_scanner/`, `VASOplus_BOLD_across_runs/`, `T1234/`, `Alignment/`, `Layerification/`, `Layer_statistics/`, `structural_reference/` |
+| LayNii + AFNI | Renzo Huber | [watch](https://www.youtube.com/watch?v=kHWwG-Fol2U) | [`LayNii/`](LayNii/README.md) |
 | BrainVoyager | Rainer Goebel | [watch](https://www.youtube.com/watch?v=jUY2ReXz3PQ) | `Brain_Voyager/` (protocol and design files; the analysis itself is done in the BrainVoyager GUI) |
-| FreeSurfer + FSL | Anna Blazejewska, Jonathan Polimeni | [watch](https://www.youtube.com/watch?v=ACMCMQadYaM) | `Freesurfer/scripts/` |
+| FreeSurfer + FSL | Anna Blazejewska, Jonathan Polimeni | [watch](https://www.youtube.com/watch?v=ACMCMQadYaM) | [`Freesurfer/`](Freesurfer/README.md) |
 
 **LayNii and AFNI** (Renzo Huber): slab-masked rigid motion correction, BOLD correction of VASO, GLM and model-free trial averages, manual rim definition in upsampled native EPI space (0.2 mm), equivolume layering, and layer profile statistics.
 
@@ -80,17 +80,21 @@ Download the data, pick the software you use or want to learn, and follow the vi
 ## Repository contents
 
 - `DATASET_README.md`: full documentation of the dataset, acquisition and every processing step. Start here.
-- `KNOWN_ISSUES.md`: known errors in the scripts, with fixes (e.g. the GLM onset typo).
+- `KNOWN_ISSUES.md`: known errors in the 2025 scripts and the shared data, and how they were fixed.
 - `DATAVERSE_DESCRIPTION.md`: suggested text for the Dataverse record.
 - `scan_parameter_protocols/`: Siemens protocol exports (`.exar1`, with `.exar1-journal`) and PDF printouts for the functional session (`20250219_SRA`) and the structural session (`STRUCTURAL_REFERENCE_SCANS`). The `.exar1` files can be imported on a Siemens scanner (XA software).
 - `other_datasets_worth_browsing/`: protocol printouts for two of the additional datasets (0.3 mm BOLD, whole-brain VASO). The papers in the Dataverse version of this folder are not included here; they are third-party publications.
 - `show_room/`: example images of the expected results.
-- `Freesurfer/scripts/`: FreeSurfer pipeline (not yet in the Dataverse release). See its README.
-- `archive/`: earlier versions of the LayNii/AFNI scripts, superseded by `VASOplus_BOLD_across_runs/`. They still contain the GLM onset typo.
+- `LayNii/`, `Freesurfer/`: the revised pipelines (December 2026), each with a README. Both process VASO and BOLD from the raw runs to layer profiles in the same ROIs.
+- `compare_pipelines.py`: plots the LayNii and FreeSurfer profiles of the same ROIs on top of each other.
+- `data_from_scanner/`, `structural_reference/`: DICOM conversion and defacing, as done for the shared dataset.
+- `T1234/`: processing of the distortion-matched T1-weighted EPI. Not used by any of the three pipelines; it is an extra for future ones.
+- `archive/scripts_2025/`: the scripts as used in the October 2025 course and shown in the videos. The Dataverse release contains these versions. They have the errors listed in `KNOWN_ISSUES.md`.
+- `archive/` (other folders): even earlier versions of the LayNii/AFNI scripts.
 - `ohbm_abstract/`: OHBM abstract draft and the scripts that make the pipeline and profile figures. `ohbm_abstract_body.txt` is an early draft.
 - `website/`: the layerfmri.com post for this project (WordPress block HTML), published at [layerfmri.com/rosettastone](https://layerfmri.com/rosettastone/).
 
-`VASOplus_BOLD_across_runs/NIFTI_NORDIC.m` is the NORDIC denoising code by Steen Moeller (CMRR), included as shared in the dataset release. See https://github.com/SteenMoeller/NORDIC_Raw for the current version and its license.
+`LayNii/optional/NIFTI_NORDIC.m` is the NORDIC denoising code by Steen Moeller (CMRR), included as shared in the dataset release. See https://github.com/SteenMoeller/NORDIC_Raw for the current version and its license.
 
 ## Acknowledgements
 

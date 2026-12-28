@@ -1,6 +1,25 @@
-# Known issues in the shared scripts
+# Known issues in the 2025 scripts and the shared data
 
-Found while documenting the dataset (December 2026). None of the scripts have been changed; each entry gives a suggested fix.
+This list describes the scripts used in the October 2025 course. They are in `archive/scripts_2025/` and in the Dataverse release. The revised pipelines in `LayNii/` and `Freesurfer/` (December 2026) fix items 1 to 9, 11 and 13. Items 10, 12 and 14 to 16 are open.
+
+## Found during the revision (December 2026)
+
+### A. One of the 12 shared runs is NORDIC-denoised
+`VASOplus_BOLD_across_runs/S07_VASO_fMRI_AP_run1_cbv_magnitude1.nii.gz` was overwritten by the output of `00_NORDIC.sh`. The other 11 runs are not denoised. The original is `data_from_scanner/nii/S7_VASO_fMRI_AP_run1_cbv_magnitude1.nii.gz`. The revised `nordic.sh` writes to a new folder and never changes the input.
+
+### B. Size of the onset error (item 1)
+With the same data and only the 10th onset corrected, the median response in active voxels increases by about 20 % (BOLD and VASO), the BOLD t-values by 40 % and the VASO t-values by 25 %. All shared `beta_*`, `tstat_*`, `cond_1a` and `cond_2a` files, and the profiles made from them, are affected.
+
+### C. The ROI files have different header origins
+`rim.nii.gz`, `rim_slice_wise.nii.gz` and `rim_sulcus.nii.gz` have the same voxel grid (900 x 892 x 96), but three different origins in the header. They fit the data voxel by voxel, not by header coordinates. LayNii uses the voxel grid and is not affected. The FreeSurfer script sets a common header first.
+
+### D. Steps that were missing between the scripts
+- Copying `cond_*` and `structure.nii.gz` from the GLM folder to the layering folder.
+- Creating the statistics table from the layer profiles (now `07_profiles_per_run.sh`).
+- Creating `EPI_AP` and `EPI_PA` for the distortion correction. `EPI_AP` is the mean VASO image. How the shared `EPI_PA` was made is not documented; the revised script computes one from S19/S20, and it is not identical to the shared file.
+
+### E. `-iresp` in the GLM
+The `HRF_*` files show the assumed block model scaled by the effect size, not a measured time course. They were removed from the revised GLM. Use `optional/early_late_response.sh` for a model-free time course.
 
 ## High impact: affects results
 
