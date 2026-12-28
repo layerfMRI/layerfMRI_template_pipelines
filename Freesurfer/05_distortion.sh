@@ -6,7 +6,7 @@
 #         output/ap_vsm.nii.gz  shift map: distortion in voxels along the AP direction
 #         output/undistorted.nii.gz   the AP and PA image after correction (they should look the same)
 #
-# The fMRI data are not resampled. The shift map is applied in steps 6 to 8.
+# The fMRI data are not resampled. The shift map is applied in steps 6 and 7.
 # topup also estimates the head motion between the two scans, so that motion is not
 # mistaken for distortion.
 

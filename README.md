@@ -84,9 +84,8 @@ Download the data, pick the software you use or want to learn, and follow the vi
 - `DATAVERSE_DESCRIPTION.md`: suggested text for the Dataverse record.
 - `scan_parameter_protocols/`: Siemens protocol exports (`.exar1`, with `.exar1-journal`) and PDF printouts for the functional session (`20250219_SRA`) and the structural session (`STRUCTURAL_REFERENCE_SCANS`). The `.exar1` files can be imported on a Siemens scanner (XA software).
 - `other_datasets_worth_browsing/`: protocol printouts for two of the additional datasets (0.3 mm BOLD, whole-brain VASO). The papers in the Dataverse version of this folder are not included here; they are third-party publications.
-- `show_room/`: example images of the expected results, and figures that compare the LayNii and FreeSurfer pipelines (`make_comparison_figures.py`).
-- `LayNii/`, `Freesurfer/`: the revised pipelines (December 2026), each with a README. Both process VASO and BOLD from the raw runs to layer profiles in the same ROIs.
-- `compare_pipelines.py`: plots the LayNii and FreeSurfer profiles of the same ROIs on top of each other.
+- `show_room/`: example images of the expected results, and figures that compare the LayNii and FreeSurfer pipelines (`compare_pipelines.py`, `make_comparison_figures.py`). These two scripts need Python and the results of both pipelines; the pipelines themselves do not need Python.
+- `LayNii/`, `Freesurfer/`: the revised pipelines (December 2026), each with a README. Both process VASO and BOLD from the raw runs to layer profiles in the same ROI, a sulcus in V1. Each pipeline runs on its own: the ROI comes ready to use for both.
 - `data_from_scanner/`, `structural_reference/`: DICOM conversion and defacing, as done for the shared dataset.
 - `T1234/`: processing of the distortion-matched T1-weighted EPI. Not used by any of the three pipelines; it is an extra for future ones.
 - `archive/scripts_2025/`: the scripts as used in the October 2025 course and shown in the videos. The Dataverse release contains these versions. They have the errors listed in `KNOWN_ISSUES.md`.

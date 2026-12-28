@@ -8,8 +8,6 @@ export FSLDIR=/usr/local/fsl
 source $FSLDIR/etc/fslconf/fsl.sh
 export PATH=$FSLDIR/bin:$PATH
 
-export PYTHON=~/miniconda3/bin/python3   # any Python with numpy and matplotlib (for the plots)
-
 # the pipeline folder: contains data/, recon/, other/, rois/ and scripts/
 export SUBJECTS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 export SUBJECT=recon

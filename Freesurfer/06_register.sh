@@ -2,15 +2,12 @@
 # STEP 6: registration of the fMRI data to the anatomy, with distortion correction (FreeSurfer)
 #
 # Input:  output/moco_bold_{1..6}.nii.gz, output/ap.nii.gz, output/ap_vsm.nii.gz
-#         data/S09_VASO_fMRI_AP_run1_bold_magnitude1.nii.gz
 #         other/reg_init.lta   approximate alignment. The anatomy is from another
 #                              session, so the headers alone are not a good start.
 # Output: output/run{1..6}.lta, output/run{1..6}_vsm.nii.gz
 #              each run -> anatomy (6 parameters) and its shift map, used for BOLD and VASO
-#         output/roi.lta, output/roi_vsm.nii.gz
-#              the same for the space in which the LayNii ROIs were drawn
 #
-# The fMRI data are not resampled. The registrations are applied in steps 7 and 8.
+# The fMRI data are not resampled. The registrations are applied in step 7.
 
 source "$(dirname "$0")/setup.sh"
 cd $SUBJECTS_DIR
@@ -19,10 +16,8 @@ cd $SUBJECTS_DIR
 for run in 1 2 3 4 5 6; do
   fslroi output/moco_bold_$run output/run$run 100 1
 done
-# the LayNii pipeline, and therefore the ROIs, are aligned to the beginning of run 1
-fslroi data/S09_VASO_fMRI_AP_run1_bold_magnitude1 output/roi 4 1
 
-for image in ap run1 run2 run3 run4 run5 run6 roi; do
+for image in ap run1 run2 run3 run4 run5 run6; do
   lta_convert --inlta other/reg_init.lta --outlta output/${image}_init.lta \
               --src output/$image.nii.gz --trg $SUBJECT/mri/orig.mgz --subject $SUBJECT
 

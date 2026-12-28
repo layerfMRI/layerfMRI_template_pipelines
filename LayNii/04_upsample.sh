@@ -14,6 +14,6 @@ for map in structure BOLD_psc BOLD_tstat VASO_psc VASO_tstat; do
              -prefix output/scaled_$map.nii.gz -input output/$map.nii.gz
 done
 
-# MANUAL STEP (already done, see rois/): draw the rim in ITK-SNAP on
+# MANUAL STEP (already done, see rois/rim_sulcus.nii.gz): draw the rim in ITK-SNAP on
 # output/scaled_structure.nii.gz with these labels:
 #   1 = border to CSF,  2 = border to white matter,  3 = gray matter

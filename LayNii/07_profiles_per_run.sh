@@ -3,7 +3,7 @@
 #
 # Same processing as steps 2, 3, 4 and 6, but for each run separately.
 #
-# Input:  output/moco_{cbv,bold}_{1..6}.nii.gz, output/rim_layers_equivol.nii.gz
+# Input:  output/moco_{cbv,bold}_{1..6}.nii.gz, output/rim_sulcus_layers_equivol.nii.gz
 # Output: statistics/profiles.tbl    columns: run layer Value Condition
 #         Value = percent signal change, Condition = 1 (BOLD) or -1 (VASO)
 
@@ -39,7 +39,7 @@ for run in 1 2 3 4 5 6; do
     # upsampling and layer profile (see steps 4 and 6)
     3dresample -overwrite -dxyz 0.2 0.2 0.2 -rmode Cu \
                -prefix ${out}_scaled.nii.gz -input ${out}_psc.nii.gz
-    LN2_PROFILE -input ${out}_scaled.nii.gz -layers output/rim_layers_equivol.nii.gz \
+    LN2_PROFILE -input ${out}_scaled.nii.gz -layers output/rim_sulcus_layers_equivol.nii.gz \
                 -output ${out}_$contrast.txt
     awk -v run=R$run -v s=$sign '{print run, $1, $2, s}' ${out}_$contrast.txt >> $table
   done

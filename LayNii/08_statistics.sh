@@ -5,7 +5,8 @@
 # Output: statistics/PTA-stat.txt          effects of layer, layer x condition, run
 #         statistics/PTA-prediction.txt    fitted profiles with standard errors
 #
-# PTA needs R with the packages mgcv, data.table and ggplot2.
+# PTA is part of AFNI and runs on R. If it reports missing packages:
+#   rPkgsInstall -pkgs 'mgcv,data.table,ggplot2'
 # Method: Chen et al., 2021, NeuroImage 233:117891
 
 cd "$(dirname "$0")/../statistics"

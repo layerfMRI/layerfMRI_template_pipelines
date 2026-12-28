@@ -1,5 +1,6 @@
 # Figures that compare the LayNii and FreeSurfer pipelines.
-# Run it in the folder that contains LayNii/ and FreeSurfer/, after both pipelines are done.
+# Run it in the folder that contains LayNii/ and FreeSurfer/, after both pipelines
+# and FreeSurfer/scripts/optional_convert_roi.sh (ROI space) are done.
 #
 # Output: comparison_activation_maps.png        BOLD and VASO maps of both pipelines, same slice
 #         comparison_segmentation_rim_sulcus.png   FreeSurfer surfaces and LayNii layers

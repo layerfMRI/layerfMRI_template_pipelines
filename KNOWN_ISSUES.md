@@ -11,7 +11,7 @@ This list describes the scripts used in the October 2025 course. They are in `ar
 With the same data and only the 10th onset corrected, the median response in active voxels increases by about 20 % (BOLD and VASO), the BOLD t-values by 40 % and the VASO t-values by 25 %. All shared `beta_*`, `tstat_*`, `cond_1a` and `cond_2a` files, and the profiles made from them, are affected.
 
 ### C. The ROI files have different header origins
-`rim.nii.gz`, `rim_slice_wise.nii.gz` and `rim_sulcus.nii.gz` have the same voxel grid (900 x 892 x 96), but three different origins in the header. They fit the data voxel by voxel, not by header coordinates. LayNii uses the voxel grid and is not affected. The FreeSurfer script sets a common header first.
+`rim.nii.gz`, `rim_slice_wise.nii.gz` and `rim_sulcus.nii.gz` have the same voxel grid (900 x 892 x 96), but three different origins in the header. They fit the data voxel by voxel, not by header coordinates. LayNii uses the voxel grid and is not affected. The revised pipelines use only `rim_sulcus`. Each pipeline has a copy that fits its own data.
 
 ### D. Steps that were missing between the scripts
 - Copying `cond_*` and `structure.nii.gz` from the GLM folder to the layering folder.

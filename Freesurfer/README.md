@@ -12,7 +12,8 @@ FreeSurfer/
              defaced_S15_MPRAGE_UP_0p75_e1_SPM_0p001_20.nii.gz (bias-corrected MPRAGE)
   recon/     recon-all result (already computed)
   other/     design.fsf, design.txt, reg_init.lta, expert_075.txt
-  rois/      the rim files of the LayNii pipeline
+  rois/      rh.rim_sulcus.label, the ROI on the surface (ready to use)
+             rim_sulcus.nii.gz, the same ROI in fMRI space (only for optional_convert_roi.sh)
 ```
 
 Edit the software paths in `setup.sh`. It is the only file with paths. Then run the scripts in order from the `FreeSurfer` folder: `./scripts/02_surfaces.sh`, and so on.
@@ -26,9 +27,10 @@ Edit the software paths in `setup.sh`. It is the only file with paths. Then run 
 | `03_moco_boco.sh` | motion correction within each run, BOLD correction of VASO | `output/{BOLD,VASO}_run*.nii.gz` |
 | `04_glm.sh` | FEAT for each run | `output/{BOLD,VASO}_run*_{psc,zstat}.nii.gz` |
 | `05_distortion.sh` | EPI distortion from an AP/PA pair (FSL `topup`) | `output/ap_vsm.nii.gz` |
-| `06_register.sh` | boundary-based registration of each run, and of the ROI space, to the anatomy, with distortion correction | `output/run*.lta`, `output/run*_vsm.nii.gz` |
+| `06_register.sh` | boundary-based registration of each run to the anatomy, with distortion correction | `output/run*.lta`, `output/run*_vsm.nii.gz` |
 | `07_project.sh` | activation maps on the 11 surfaces, average of the runs | `output/surf/` |
-| `08_profiles.sh` | LayNii ROIs to the surface, depth profiles and plots | `profiles/` |
+| `08_profiles.sh` | depth profiles in the ROI, and plots | `profiles/` |
+| `optional_convert_roi.sh` | how the ROI was made; needed only for a new ROI or a new `recon-all` | `output/rh.rim_sulcus.label` |
 | `optional_smoothing.sh` | smoothing within one depth, for display | `output/surf/*.smooth.mgz` |
 
 Steps 6, 7 and 8 print or produce something to look at. Check the registration before you trust the profiles.
@@ -37,9 +39,11 @@ Steps 6, 7 and 8 print or produce something to look at. Check the registration b
 
 Nulled and not-nulled images are acquired alternately, half a TR (1.844 s) apart. Step 3 shifts the BOLD series by half a TR with FSL `slicetimer` and divides: VASO = nulled / BOLD. LayNii does the same with temporal upsampling and `LN_BOCO`. Both contrasts then go through the same GLM, with one exception: the FEAT brain threshold is 0 for VASO. With the usual 10 %, FEAT removes most of the gray matter, because it is darker than the noise outside the brain in the VASO images.
 
-## How the LayNii ROIs are used
+## The ROI
 
-The ROIs were drawn at 0.2 mm on the voxel grid of the LayNii pipeline, which aligns all runs to the beginning of run 1. Step 6 therefore registers one early volume of run 1 to the anatomy (`roi.lta`). Step 8 reduces the ROIs to the fMRI resolution, moves them to the middle surface with this registration, and keeps vertices with at least 50 % ROI coverage. A vertex has the same number on every surface, so the same cortical columns are averaged at each depth.
+`rois/rh.rim_sulcus.label` is ready to use. It contains 554 vertices of the right hemisphere, in the same sulcus of V1 as the hand-drawn ROI of the LayNii pipeline. You do not need to run the LayNii pipeline.
+
+A vertex has the same number on every surface, so the same cortical columns are averaged at each depth. The vertex numbers belong to the `recon/` folder that comes with the data. If you run your own `recon-all`, make a new label with `optional_convert_roi.sh`.
 
 ## Distortion correction
 
@@ -47,9 +51,9 @@ The anatomy has no EPI distortions, the fMRI data have. Step 5 measures them wit
 
 Do not compute the distortion from the PA scan and run 1. The head moved by about 5 mm in between, and this motion looks like a distortion of 4 mm.
 
-## Depth axis in the plots
+## White matter border
 
-The FreeSurfer white matter surface (from the MPRAGE) lies higher than the white matter border of the hand-drawn LayNii rims, so the FreeSurfer cortex is thinner. The plots show this: FreeSurfer starts at 10 % and LayNii at -10 % of the cortical depth. The CSF border is 100 % in both. This is a convention for display, not a measurement.
+The FreeSurfer white matter surface (from the MPRAGE) lies higher than the white matter border of the hand-drawn LayNii rim. The CSF border is about the same. The first FreeSurfer surface is therefore not the same depth as LayNii layer 1.
 
 ## Differences from the 2025 scripts
 
@@ -67,4 +71,9 @@ The head moved by about 5 to 6 mm between run 1 and the later runs. `mc-afni2` (
 
 ## Software
 
-FreeSurfer 7.4.1 (includes the AFNI motion correction), FSL 6, Python with numpy and matplotlib.
+- FreeSurfer 7.4.1, with a license file. It contains the AFNI motion correction (`3dvolreg.afni`). A separate AFNI installation is not needed.
+- FSL 6.
+- macOS only: XQuartz, which `3dvolreg.afni` needs.
+- `tcsh`, which FreeSurfer needs. It is part of macOS; on Linux it may have to be installed.
+
+LayNii, ANTs, Python, SPM and MATLAB are not needed. The SPM bias correction of the MPRAGE is already done.
