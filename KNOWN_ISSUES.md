@@ -16,9 +16,15 @@ With the same data and only the 10th onset corrected, the median response in act
 ### D. Steps that were missing between the scripts
 - Copying `cond_*` and `structure.nii.gz` from the GLM folder to the layering folder.
 - Creating the statistics table from the layer profiles (now `07_profiles_per_run.sh`).
-- Creating `EPI_AP` and `EPI_PA` for the distortion correction. `EPI_AP` is the mean VASO image. How the shared `EPI_PA` was made is not documented; the revised script computes one from S19/S20, and it is not identical to the shared file.
+- Creating `EPI_AP` and `EPI_PA` for the distortion correction. `EPI_AP` is the mean VASO image. How the shared `EPI_PA` was made is not documented. The revised script aligns the PA scan (S19/S20) to the AP image, which gives a similar image (r = 0.84).
 
-### E. `-iresp` in the GLM
+### E. Head motion mistaken for distortion
+The PA scan was acquired after run 3. The AP image of the optional LayNii distortion correction is aligned to run 1, about 5 mm away. Without aligning the two first, this motion appears as a distortion of about 4 mm in V1. Measured correctly, the distortion in V1 varies by about 0.5 mm. The revised scripts account for the motion.
+
+### F. Automatic registration of the slab to the T1 (LayNii, optional)
+The `antsRegistration` command in `Alignment/08_regiser_with_anat.sh` makes the alignment worse than its starting point, the manual matrix from ITK-SNAP. The revised script uses the manual matrix only.
+
+### G. `-iresp` in the GLM
 The `HRF_*` files show the assumed block model scaled by the effect size, not a measured time course. They were removed from the revised GLM. Use `optional/early_late_response.sh` for a model-free time course.
 
 ## High impact: affects results

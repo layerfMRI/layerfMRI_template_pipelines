@@ -8,7 +8,7 @@
 #         output/VASO_run{1..6}.nii.gz
 #
 # Each run is aligned to its own middle volume (volume 100). The movement BETWEEN the runs
-# is about 6 mm, too much for 3dvolreg on this thin slab. It is handled in step 5, where
+# is about 6 mm, too much for 3dvolreg on this thin slab. It is handled in step 6, where
 # each run gets its own registration to the anatomy.
 
 source "$(dirname "$0")/setup.sh"

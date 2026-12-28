@@ -7,13 +7,20 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 roi = sys.argv[1]
+
+# The rim reaches slightly into white matter and CSF: the layers are plotted from -10 to 110 %.
+# This is a convention to show the different border definitions, see compare_pipelines.py.
+depth = np.linspace(-10, 110, 10)    # 10 layers
+
 fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
 for ax, stat, label in zip(axes, ["psc", "tstat"], ["signal change (%)", "t-value"]):
     for contrast, color in [("BOLD", "tab:red"), ("VASO", "tab:blue")]:
         profile = np.loadtxt(f"{roi}_{contrast}_{stat}.txt")
-        ax.plot(profile[:, 0], profile[:, 1], "o-", color=color, label=contrast)
+        ax.plot(depth, profile[:, 1], "o-", color=color, label=contrast)
     ax.axhline(0, color="gray", lw=0.5)
-    ax.set_xlabel("layer (left: WM, right: CSF)")
+    ax.set_xlabel("cortical depth (%), left: WM, right: CSF")
+    ax.set_xticks([-10, 10, 50, 90, 110])
+    ax.set_xlim(-16, 116)
     ax.set_ylabel(label)
 axes[0].legend()
 fig.suptitle(roi)

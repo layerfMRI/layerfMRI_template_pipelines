@@ -84,7 +84,7 @@ Download the data, pick the software you use or want to learn, and follow the vi
 - `DATAVERSE_DESCRIPTION.md`: suggested text for the Dataverse record.
 - `scan_parameter_protocols/`: Siemens protocol exports (`.exar1`, with `.exar1-journal`) and PDF printouts for the functional session (`20250219_SRA`) and the structural session (`STRUCTURAL_REFERENCE_SCANS`). The `.exar1` files can be imported on a Siemens scanner (XA software).
 - `other_datasets_worth_browsing/`: protocol printouts for two of the additional datasets (0.3 mm BOLD, whole-brain VASO). The papers in the Dataverse version of this folder are not included here; they are third-party publications.
-- `show_room/`: example images of the expected results.
+- `show_room/`: example images of the expected results, and figures that compare the LayNii and FreeSurfer pipelines (`make_comparison_figures.py`).
 - `LayNii/`, `Freesurfer/`: the revised pipelines (December 2026), each with a README. Both process VASO and BOLD from the raw runs to layer profiles in the same ROIs.
 - `compare_pipelines.py`: plots the LayNii and FreeSurfer profiles of the same ROIs on top of each other.
 - `data_from_scanner/`, `structural_reference/`: DICOM conversion and defacing, as done for the shared dataset.

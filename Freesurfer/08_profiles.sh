@@ -1,5 +1,5 @@
 #!/bin/bash
-# STEP 7: layer profiles in the ROIs of the LayNii pipeline (FreeSurfer, FSL)
+# STEP 8: layer profiles in the ROIs of the LayNii pipeline (FreeSurfer, FSL)
 #
 # Input:  rois/{rim,rim_slice_wise,rim_sulcus}.nii.gz   drawn for LayNii, label 3 = gray matter
 #         output/surf/*.mgz
@@ -25,7 +25,8 @@ for rim in rim rim_slice_wise rim_sulcus; do
               --regheader --fill-average --o output/$rim.nii.gz
 
   # fMRI space -> middle surface
-  mri_vol2surf --mov output/$rim.nii.gz --reg output/roi.lta --interp trilinear \
+  mri_vol2surf --mov output/$rim.nii.gz --reg output/roi.lta \
+               --vsm output/roi_vsm.nii.gz --interp trilinear                 \
                --hemi $hemi --surf mid005 --o output/tmp_roi.mgz
   mri_binarize --i output/tmp_roi.mgz --min 0.5 --o output/surf/$hemi.$rim.mgz
 
