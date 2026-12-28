@@ -8,9 +8,10 @@ import matplotlib.pyplot as plt
 
 roi = sys.argv[1]
 
-# FreeSurfer defines a thinner cortex than the LayNii rims: the surfaces are plotted from 10 to 90 %.
+# The white matter surface lies higher than the border of the LayNii rims: the surfaces start at 10 %.
+# The last one is the pial surface (100 %).
 # This is a convention to show the different border definitions, see compare_pipelines.py.
-depth = np.linspace(10, 90, 11)    # 11 surfaces
+depth = np.linspace(10, 100, 11)    # 11 surfaces
 
 fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
 for ax, stat, label in zip(axes, ["psc", "zstat"], ["signal change (%)", "z-value"]):
@@ -19,8 +20,8 @@ for ax, stat, label in zip(axes, ["psc", "zstat"], ["signal change (%)", "z-valu
         ax.plot(depth, profile[:, 1], "o-", color=color, label=contrast)
     ax.axhline(0, color="gray", lw=0.5)
     ax.set_xlabel("cortical depth (%), left: WM, right: CSF")
-    ax.set_xticks([-10, 10, 50, 90, 110])
-    ax.set_xlim(-16, 116)
+    ax.set_xticks([-10, 10, 50, 100])
+    ax.set_xlim(-16, 106)
     ax.set_ylabel(label)
 axes[0].legend()
 fig.suptitle(roi)

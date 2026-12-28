@@ -52,7 +52,7 @@ Optional, in `optional/`; no other step depends on them:
 - `psc` = percent signal change, `tstat` = t-values.
 - VASO maps are multiplied by -1, so activation is positive.
 - Layer 1 is next to white matter, layer 10 next to CSF.
-- The rims reach slightly into white matter and CSF. The plots place the layers from -10 to 110 % of the cortical depth, to show that the borders differ from those of FreeSurfer (10 to 90 %). This is a convention for display, not a measurement.
+- The rims start deeper than the FreeSurfer white matter surface. To show this, the plots start at -10 % of the cortical depth for LayNii and at 10 % for FreeSurfer. The CSF border is 100 % in both. This is a convention for display, not a measurement.
 
 ## Software
 

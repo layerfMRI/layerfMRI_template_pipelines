@@ -49,7 +49,7 @@ Do not compute the distortion from the PA scan and run 1. The head moved by abou
 
 ## Depth axis in the plots
 
-The FreeSurfer cortex (white to pial surface, from the MPRAGE) is thinner than the hand-drawn LayNii rims, which reach slightly into white matter and CSF. The plots show this: FreeSurfer surfaces are placed from 10 to 90 % and LayNii layers from -10 to 110 % of the cortical depth. This is a convention for display, not a measurement.
+The FreeSurfer white matter surface (from the MPRAGE) lies higher than the white matter border of the hand-drawn LayNii rims, so the FreeSurfer cortex is thinner. The plots show this: FreeSurfer starts at 10 % and LayNii at -10 % of the cortical depth. The CSF border is 100 % in both. This is a convention for display, not a measurement.
 
 ## Differences from the 2025 scripts
 
