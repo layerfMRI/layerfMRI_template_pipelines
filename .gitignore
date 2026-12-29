@@ -12,3 +12,4 @@
 *.v16
 *.zip
 .DS_Store
+!Brain_Voyager/prepared_files.zip
