@@ -2,7 +2,7 @@
 
 The analysis is done in the graphical interface of BrainVoyager. It works with the free EDU version (24.2 or later).
 
-**Start here: [open the manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html)** in your browser. It has 15 steps from the raw data to a BOLD layer profile. Each step has a short version and click-along screenshots that you can open. It follows the [video tutorial](https://www.youtube.com/watch?v=jUY2ReXz3PQ) by Rainer Goebel.
+**Start here: [open the manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html)** in your browser. It has 17 steps from the raw data to layer profiles of BOLD (steps 1 to 15) and VASO (steps 16 and 17). Each step has a short version and click-along screenshots that you can open. It follows the [video tutorial](https://www.youtube.com/watch?v=jUY2ReXz3PQ) by Rainer Goebel.
 
 | File | Content |
 |---|---|
@@ -17,4 +17,4 @@ The analysis is done in the graphical interface of BrainVoyager. It works with t
 
 The data are in the folder `BrainVoyager/data` of the dataset. Import `eduexdat.bin` first (step 1 of the manual). Without it, the EDU version does not open the files.
 
-Limits: the manual covers BOLD, not VASO. EDU does not open files written by the distortion correction plugin, so step 10 uses a prepared file.
+Limits: the VASO part starts from a prepared average of four runs. EDU does not open files written by the distortion correction plugin, so step 10 uses a prepared file.
