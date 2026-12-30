@@ -2,6 +2,8 @@
 
 Surface-based layer analysis. Based on the scripts by Anna Blazejewska and Jonathan Polimeni for the October 2025 course ([video](https://www.youtube.com/watch?v=ACMCMQadYaM)); the originals are in `archive/scripts_2025/Freesurfer/`.
 
+**Start here: [open the manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html)** in your browser. It shows each step with the command, a picture of the result and how to check it. The file is `FreeSurfer_manual.html` (GitHub does not display it here; download it to use it offline).
+
 ## Folder layout
 
 ```

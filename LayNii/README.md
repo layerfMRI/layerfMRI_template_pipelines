@@ -2,6 +2,8 @@
 
 From raw fMRI runs to layer profiles and statistics, in native fMRI space. No whole-brain anatomy is needed: the mean VASO image has T1 contrast and serves as the anatomical reference.
 
+**Start here: [open the manual](https://layerfmri.github.io/layerfMRI_template_pipelines/LayNii/LayNii_manual.html)** in your browser. It shows each step with the command, a picture of the result and how to check it. The file is `LayNii_manual.html` (GitHub does not display it here; download it to use it offline).
+
 ## Folder layout
 
 The scripts expect this layout and find it on their own. There are no paths to edit.

@@ -39,9 +39,9 @@ The imaging data are **not** in this repository. Download them (CC0) from [Harva
 
 | Pipeline | Expert | Video | Folders here |
 |---|---|---|---|
-| LayNii + AFNI | Renzo Huber | [watch](https://www.youtube.com/watch?v=kHWwG-Fol2U) | [`LayNii/`](LayNii/README.md) |
+| LayNii + AFNI | Renzo Huber | [watch](https://www.youtube.com/watch?v=kHWwG-Fol2U) | [`LayNii/`](LayNii/README.md) ([step-by-step manual](https://layerfmri.github.io/layerfMRI_template_pipelines/LayNii/LayNii_manual.html)) |
 | BrainVoyager | Rainer Goebel | [watch](https://www.youtube.com/watch?v=jUY2ReXz3PQ) | [`Brain_Voyager/`](Brain_Voyager/README.md) ([step-by-step manual with screenshots](https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html); the analysis is done in the BrainVoyager GUI) |
-| FreeSurfer + FSL | Anna Blazejewska, Jonathan Polimeni | [watch](https://www.youtube.com/watch?v=ACMCMQadYaM) | [`Freesurfer/`](Freesurfer/README.md) |
+| FreeSurfer + FSL | Anna Blazejewska, Jonathan Polimeni | [watch](https://www.youtube.com/watch?v=ACMCMQadYaM) | [`Freesurfer/`](Freesurfer/README.md) ([step-by-step manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html)) |
 
 **LayNii and AFNI** (Renzo Huber): slab-masked rigid motion correction, BOLD correction of VASO, GLM and model-free trial averages, manual rim definition in upsampled native EPI space (0.2 mm), equivolume layering, and layer profile statistics.
 
@@ -98,7 +98,7 @@ Download the data, pick the software you use or want to learn, and follow the vi
 - `scan_parameter_protocols/`: Siemens protocol exports (`.exar1`, with `.exar1-journal`) and PDF printouts for the functional session (`20250219_SRA`) and the structural session (`STRUCTURAL_REFERENCE_SCANS`). The `.exar1` files can be imported on a Siemens scanner (XA software).
 - `other_datasets_worth_browsing/`: protocol printouts for two of the additional datasets (0.3 mm BOLD, whole-brain VASO). The papers in the Dataverse version of this folder are not included here; they are third-party publications.
 - `show_room/`: example images of the expected results, and figures that compare the pipelines (`compare_pipelines.py`, `make_comparison_figures.py`). The [layer profiles of all three pipelines](show_room/comparison_layer_profiles_three_pipelines.png) are in one figure, and so are the [early and late profiles](show_room/comparison_time_points_three_pipelines.png) (`compare_time_points.py`). These scripts need Python and the results of the pipelines; the pipelines themselves do not need Python.
-- `LayNii/`, `Freesurfer/`: the revised pipelines (December 2026), each with a README. Both process VASO and BOLD from the raw runs to layer profiles in the same ROI, a sulcus in V1. Each pipeline runs on its own: the ROI comes ready to use for both.
+- `LayNii/`, `Freesurfer/`: the revised pipelines (December 2026), each with a manual and a README. Both process VASO and BOLD from the raw runs to layer profiles in the same ROI, a sulcus in V1. Each pipeline runs on its own: the ROI comes ready to use for both.
 - `data_from_scanner/`, `structural_reference/`: DICOM conversion and defacing, as done for the shared dataset.
 - `T1234/`: processing of the distortion-matched T1-weighted EPI. Not used by any of the three pipelines; it is an extra for future ones.
 - `archive/scripts_2025/`: the scripts as used in the October 2025 course and shown in the videos. The Dataverse release contains these versions. They have the errors listed in `KNOWN_ISSUES.md`.

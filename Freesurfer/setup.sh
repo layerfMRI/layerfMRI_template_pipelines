@@ -9,6 +9,6 @@ source $FSLDIR/etc/fslconf/fsl.sh
 export PATH=$FSLDIR/bin:$PATH
 
 # the pipeline folder: contains data/, recon/, other/, rois/ and scripts/
-export SUBJECTS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+export SUBJECTS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)
 export SUBJECT=recon
 export FSLOUTPUTTYPE=NIFTI_GZ
