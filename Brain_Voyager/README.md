@@ -2,7 +2,7 @@
 
 The analysis is done in the graphical interface of BrainVoyager. It works with the free EDU version (24.2 or later).
 
-**Start here: [open the manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html)** in your browser. It has 17 steps from the raw data to layer profiles of BOLD (steps 1 to 15) and VASO (steps 16 and 17). Each step has a short version and click-along screenshots that you can open. It follows the [video tutorial](https://www.youtube.com/watch?v=jUY2ReXz3PQ) by Rainer Goebel.
+**Start here: [open the manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html)** in your browser. It has 18 steps from the raw data to layer profiles of BOLD (steps 1 to 15) and VASO (steps 16 and 17), and a comparison of early, late and post-stimulus profiles (step 18). Each step has a short version and click-along screenshots that you can open. It follows the [video tutorial](https://www.youtube.com/watch?v=jUY2ReXz3PQ) by Rainer Goebel.
 
 | File | Content |
 |---|---|
