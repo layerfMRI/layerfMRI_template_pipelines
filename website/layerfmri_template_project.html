@@ -1,7 +1,7 @@
 <!-- layerfmri.com post (WordPress block HTML), published as post 5517:
      https://layerfmri.com/2026/12/27/rosettastone/ (short: layerfmri.com/rosettastone)
      Title: Rosetta Stone of layer-fMRI analyses: Dataset resource with three open processing pipelines
-     Categories: field, tutorials. Figures: media IDs 5515 (pipelines) and 5516 (examples and profiles). -->
+     Categories: field, tutorials. Figures: media IDs 5515 (pipelines), 5516 (examples and profiles), 5536 (layer profiles, revised) and 5537 (early and late response). -->
 
 <!-- wp:paragraph -->
 <p>Layer-fMRI studies are growing rapidly. However, the methods are complex, study quality varies widely, and analyses are hard to compare, because every software package requires different inputs (whole-brain T1-weighted images, distortion-matched anatomy, ...) and makes different assumptions. Even experts may not appreciate all the differences. This has led to distracting discussions about analysis details, and about whether differences between studies reflect true neurophysiological effects or merely analysis choices.</p>
@@ -137,6 +137,34 @@ https://www.youtube.com/watch?v=d-WQmsbF1mo
 
 <!-- wp:paragraph -->
 <p>Because all intermediate results are shared, we could trace where the pipelines diverge: mainly in motion handling and registration, not in equivolume versus equidistant layering, which mattered little at 0.8 mm.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Update December 2026: revised pipelines</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>All three pipelines were revised. Each one now analyses BOLD and VASO in the same region of interest, a sulcus in V1, and has a step-by-step manual with pictures: <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/LayNii/LayNii_manual.html">LayNii</a>, <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html">FreeSurfer</a> and <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html">BrainVoyager</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":5536,"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig3_layer_profiles_three_pipelines.png"><img src="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig3_layer_profiles_three_pipelines.png" alt="BOLD and VASO layer profiles of LayNii, FreeSurfer and BrainVoyager" class="wp-image-5536"/></a><figcaption class="wp-element-caption">Layer profiles of the revised pipelines in the same region of interest. LayNii and FreeSurfer use runs 1 to 6. BrainVoyager uses runs 3 to 6, and VASO is shown without the outermost layer.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Comparing two conditions: early and late response</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Most layer-fMRI studies compare the profiles of two conditions. This dataset has only one task, so we use two parts of the response like two conditions: early (about 10 to 20 s after stimulus onset) and late (about 20 to 30 s).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":5537,"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig4_early_late_three_pipelines.png"><img src="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig4_early_late_three_pipelines.png" alt="Early minus late difference and normalized early and late profiles of LayNii, FreeSurfer and BrainVoyager" class="wp-image-5537"/></a><figcaption class="wp-element-caption">Left: difference between the early and the late response in the three pipelines. Right: early and late profiles, normalized by the area under the curve. Error bars: standard error of the 6 runs. BrainVoyager uses the average of runs 3 to 6, without error bars.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In all three pipelines, the early response is stronger than the late response. For BOLD, the difference grows towards the surface. After normalization, the early and late BOLD profiles are almost identical: the response gets weaker, but the shape of the profile stays the same. For VASO, the difference is smaller and the error bars are larger.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
