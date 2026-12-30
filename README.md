@@ -10,8 +10,8 @@ Contributors: Renzo Huber, Alessandra Pizzuti, Anna I. Blazejewska, Omer Faruk G
 
 - **Code, scan protocols and documentation:** this repository
 - **Data (Harvard Dataverse, CC0):** [doi.org/10.7910/DVN/UPJZZS](https://doi.org/10.7910/DVN/UPJZZS)
-- **Click-along videos:** [LayNii/AFNI](https://www.youtube.com/watch?v=kHWwG-Fol2U) (Renzo Huber), [BrainVoyager](https://www.youtube.com/watch?v=jUY2ReXz3PQ) (Rainer Goebel), [FreeSurfer](https://www.youtube.com/watch?v=ACMCMQadYaM) (Anna Blazejewska and Jonathan Polimeni); all lectures and videos are in the [YouTube playlist](https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj)
-- **Background lecture:** [layer-fMRI overview by Jon Polimeni](https://www.youtube.com/watch?v=d-WQmsbF1mo)
+- **Click-along videos:** [LayNii/AFNI](https://www.youtube.com/watch?v=kHWwG-Fol2U) (Renzo Huber), [BrainVoyager](https://www.youtube.com/watch?v=jUY2ReXz3PQ) (Rainer Goebel); all lectures and videos are in the [YouTube playlist](https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj)
+- **Background lectures:** [layer-fMRI overview](https://www.youtube.com/watch?v=d-WQmsbF1mo) (Jonathan Polimeni), [FreeSurfer for laminar fMRI](https://www.youtube.com/watch?v=ACMCMQadYaM) (Anna Blazejewska and Jonathan Polimeni)
 - **Free BrainVoyager EDU version** that works with this dataset: [brainvoyager.com/downloads](https://brainvoyager.com/downloads/brainvoyager/)
 - **Project page:** [layerfmri.com/rosettastone](https://layerfmri.com/rosettastone/)
 
@@ -41,7 +41,7 @@ The imaging data are **not** in this repository. Download them (CC0) from [Harva
 |---|---|---|---|
 | LayNii + AFNI | Renzo Huber | [watch](https://www.youtube.com/watch?v=kHWwG-Fol2U) | [`LayNii/`](LayNii/README.md) ([step-by-step manual](https://layerfmri.github.io/layerfMRI_template_pipelines/LayNii/LayNii_manual.html)) |
 | BrainVoyager | Rainer Goebel | [watch](https://www.youtube.com/watch?v=jUY2ReXz3PQ) | [`Brain_Voyager/`](Brain_Voyager/README.md) ([step-by-step manual with screenshots](https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html); the analysis is done in the BrainVoyager GUI) |
-| FreeSurfer + FSL | Anna Blazejewska, Jonathan Polimeni | [watch](https://www.youtube.com/watch?v=ACMCMQadYaM) | [`Freesurfer/`](Freesurfer/README.md) ([step-by-step manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html)) |
+| FreeSurfer + FSL | Anna Blazejewska, Jonathan Polimeni | [background lecture](https://www.youtube.com/watch?v=ACMCMQadYaM) | [`Freesurfer/`](Freesurfer/README.md) ([step-by-step manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html)) |
 
 **LayNii and AFNI** (Renzo Huber): slab-masked rigid motion correction, BOLD correction of VASO, GLM and model-free trial averages, manual rim definition in upsampled native EPI space (0.2 mm), equivolume layering, and layer profile statistics.
 
@@ -88,7 +88,7 @@ If you download zip files, you need the space of the zip file as well until you 
 
 ## How to use it
 
-Download the data, pick the software you use or want to learn, and follow the video with the scripts open. The numbered scripts in each folder run in order, and the intermediate files let you start at any step. If you are developing a new method, this dataset gives you a reference with known expected results from three independent pipelines. Developers of other layer-fMRI tools are welcome to contribute pipelines for the same data.
+Download the data, pick the software you use or want to learn, open the manual of the pipeline and follow the steps. The numbered scripts in each folder run in order, and the intermediate files let you start at any step. If you are developing a new method, this dataset gives you a reference with known expected results from three independent pipelines. Developers of other layer-fMRI tools are welcome to contribute pipelines for the same data.
 
 ## Repository contents
 
