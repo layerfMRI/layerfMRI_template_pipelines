@@ -30,10 +30,35 @@ Edit the software paths in `setup.sh`. It is the only file with paths. Then run 
 | `06_register.sh` | boundary-based registration of each run to the anatomy, with distortion correction | `output/run*.lta`, `output/run*_vsm.nii.gz` |
 | `07_project.sh` | activation maps on the 11 surfaces, average of the runs | `output/surf/` |
 | `08_profiles.sh` | depth profiles in the ROI, and plots | `profiles/` |
+| `09_time_points.sh` | depth profiles at three time points of the response: early, late, post-stimulus | `statistics/time_points.tbl` |
+| `10_compare_time_points.sh` | differences between the time points, also for profiles normalized by their area | `profiles/rim_sulcus_time_points.png`, `statistics/time_points_differences.txt` |
 | `optional_convert_roi.sh` | how the ROI was made; needed only for a new ROI or a new `recon-all` | `output/rh.rim_sulcus.label` |
 | `optional_smoothing.sh` | smoothing within one depth, for display | `output/surf/*.smooth.mgz` |
 
 Steps 6, 7 and 8 print or produce something to look at. Check the registration before you trust the profiles.
+
+## Comparing conditions (steps 9 and 10)
+
+Most layer-fMRI studies do not interpret a single profile. They compare the profiles of two conditions. This dataset has only one task, so steps 9 and 10 use three parts of the response like three conditions:
+
+| Condition | Time |
+|---|---|
+| `early` | 10 to 20 s after stimulus onset |
+| `late` | 20 to 30 s after stimulus onset |
+| `post` | 11 to 18 s after the end of the stimulus (undershoot) |
+
+The time points are set at the top of `09_time_points.sh`, in volumes of 3.688 s (therefore 11 to 22 s and 22 to 30 s). Change them there and run both steps again to try others.
+
+`profiles/rim_sulcus_time_points.png` shows from left to right:
+
+1. the response curves of deep, middle and upper depths,
+2. the profiles at the three time points,
+3. the difference early - late,
+4. early and late, normalized by the area under the curve. This removes the response strength and leaves the shape of the profile.
+
+`statistics/time_points_differences.txt` has the numbers. Each of the 11 depths has a paired t-test over the 6 runs. The line `slope` tests whether the difference depends on the depth.
+
+Compare panels 3 and 4. A difference that grows towards the surface can mean that one response is just stronger, because BOLD is largest there. The normalized profiles show whether the shape is different, too.
 
 ## How VASO is processed
 

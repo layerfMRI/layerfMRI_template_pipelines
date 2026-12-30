@@ -25,7 +25,7 @@ The PA scan was acquired after run 3. The AP image of the optional LayNii distor
 The `antsRegistration` command in `Alignment/08_regiser_with_anat.sh` makes the alignment worse than its starting point, the manual matrix from ITK-SNAP. The revised script uses the manual matrix only.
 
 ### G. `-iresp` in the GLM
-The `HRF_*` files show the assumed block model scaled by the effect size, not a measured time course. They were removed from the revised GLM. Use `optional/early_late_response.sh` for a model-free time course.
+The `HRF_*` files show the assumed block model scaled by the effect size, not a measured time course. They were removed from the revised GLM. Use `09_time_points.sh` for a model-free time course.
 
 ## High impact: affects results
 

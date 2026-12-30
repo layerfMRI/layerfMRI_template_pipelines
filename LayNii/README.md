@@ -37,6 +37,8 @@ cd LayNii
 | `06_profiles.sh` | layer profiles and plots | `profiles/` |
 | `07_profiles_per_run.sh` | one profile per run, for the statistics | `statistics/profiles.tbl` |
 | `08_statistics.sh` | do the BOLD and VASO profiles differ? (AFNI PTA) | `statistics/PTA-stat.txt` |
+| `09_time_points.sh` | layer profiles at three time points of the response: early, late, post-stimulus | `statistics/time_points.tbl` |
+| `10_compare_time_points.sh` | differences between the time points, also for profiles normalized by their area (AFNI PTA, R) | `profiles/rim_sulcus_time_points.png` |
 
 Optional, in `optional/`; no other step depends on them:
 
@@ -45,6 +47,29 @@ Optional, in `optional/`; no other step depends on them:
 | `nordic.sh` | NORDIC denoising before step 1 (MATLAB) |
 | `early_late_response.sh` | main response and post-stimulus undershoot without a GLM |
 | `distortion_and_registration.sh` | AP/PA distortion correction and registration to the T1 (AFNI, ANTs) |
+
+## Comparing conditions (steps 9 and 10)
+
+Most layer-fMRI studies do not interpret a single profile. They compare the profiles of two conditions. This dataset has only one task, so steps 9 and 10 use three parts of the response like three conditions:
+
+| Condition | Time |
+|---|---|
+| `early` | 10 to 20 s after stimulus onset |
+| `late` | 20 to 30 s after stimulus onset |
+| `post` | 11 to 18 s after the end of the stimulus (undershoot) |
+
+The time points are set at the top of `09_time_points.sh`, in volumes of 1.844 s. Change them there and run both steps again to try others.
+
+`profiles/rim_sulcus_time_points.png` shows from left to right:
+
+1. the response curves of deep, middle and upper layers,
+2. the profiles at the three time points,
+3. the difference early - late,
+4. early and late, normalized by the area under the curve. This removes the response strength and leaves the shape of the profile.
+
+`statistics/time_points_differences.txt` has the numbers. Each of the 10 layers has a paired t-test over the 6 runs. The line `slope` tests whether the difference depends on the layer. The PTA results answer the same question with a smooth curve instead of a line. Their p-values can be too small, because PTA treats neighboring layers as independent.
+
+Compare panels 3 and 4. A difference that grows towards the surface can mean that one response is just stronger, because BOLD is largest there. The normalized profiles show whether the shape is different, too.
 
 ## Conventions
 
@@ -58,6 +83,6 @@ Optional, in `optional/`; no other step depends on them:
 
 AFNI (tested with 25.0.07) and LayNii 2. Python is not needed.
 
-Step 8 uses PTA, which is part of AFNI and runs on R. If R packages are missing, install them with the AFNI command `rPkgsInstall -pkgs 'mgcv,data.table,ggplot2'`. The optional scripts need MATLAB (NORDIC) or ANTs (registration).
+Steps 8 and 10 use PTA, which is part of AFNI and runs on R. If R packages are missing, install them with the AFNI command `rPkgsInstall -pkgs 'mgcv,data.table,ggplot2'`. The optional scripts need MATLAB (NORDIC) or ANTs (registration).
 
 The scripts used at the October 2025 course are in `archive/scripts_2025/`.

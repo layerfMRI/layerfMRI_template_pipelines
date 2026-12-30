@@ -16,6 +16,7 @@ echo "run layer Condition pred" > prediction.tbl
 for layer in 1 2 3 4 5 6 7 8 9 10; do echo "R1 $layer -1 VASO"; done >> prediction.tbl
 for layer in 1 2 3 4 5 6 7 8 9 10; do echo "R1 $layer 1 BOLD";  done >> prediction.tbl
 
+rm -f PTA-stat.txt PTA-prediction.txt     # PTA does not replace existing results
 PTA -prefix PTA -input profiles.tbl                                \
     -model 's(layer)+s(layer,by=Condition)+s(run,bs="re")'         \
     -vt run 's(run)' -Y Value                                      \
