@@ -79,6 +79,10 @@ Compare panels 3 and 4. A difference that grows towards the surface can mean tha
 - Layer 1 is next to white matter, layer 10 next to CSF.
 - The rim starts deeper than the white matter surface of the FreeSurfer pipeline. The CSF border is about the same. Layer 1 is therefore not the same depth as the first FreeSurfer surface.
 
+## Disk space
+
+20 GB of free space: 4 GB for the input data, 10 GB for the results, and some space for temporary files. The software needs another 3 GB (AFNI, R, LayNii).
+
 ## Software
 
 AFNI (tested with 25.0.07) and LayNii 2. Python is not needed.

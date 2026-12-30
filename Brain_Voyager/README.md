@@ -17,4 +17,6 @@ The analysis is done in the graphical interface of BrainVoyager. It works with t
 
 The data are in the folder `BrainVoyager/data` of the dataset. Import `eduexdat.bin` first (step 1 of the manual). Without it, the EDU version does not open the files.
 
+**Disk space:** 30 GB of free space for BOLD, or 50 GB for BOLD and VASO. This includes 4 GB of input data. The two largest files have 8 GB and 16 GB.
+
 Limits: the VASO part starts from a prepared average of four runs. EDU does not open files written by the distortion correction plugin, so step 10 uses a prepared file.

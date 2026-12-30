@@ -21,9 +21,6 @@ for ax, contrast, color in zip(axes, ["BOLD", "VASO"], ["tab:red", "tab:blue"]):
     laynii = np.loadtxt(f"LayNii/profiles/rim_sulcus_{contrast}_psc.txt")[:, 1]
     freesurfer = np.loadtxt(f"FreeSurfer/profiles/rim_sulcus_{contrast}_psc.txt")[:, 1]
 
-    r = np.corrcoef(np.interp(freesurfer_depth, laynii_depth, laynii), freesurfer)[0, 1]
-    print(f"{contrast}  correlation of the profiles: {r:.2f}")
-
     ax.axvspan(0, 100, color="0.94", zorder=0)
     ax.axhline(0, color="gray", lw=0.5)
     ax.plot(laynii_depth, laynii, "o-", color=color, label="LayNii")

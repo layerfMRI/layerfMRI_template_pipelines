@@ -94,6 +94,10 @@ The FreeSurfer white matter surface (from the MPRAGE) lies higher than the white
 
 The head moved by about 5 to 6 mm between run 1 and the later runs. `mc-afni2` (3dvolreg) does not find the correct position over this distance on a 24-slice slab: runs 2 to 6 stay misaligned, and the VASO response disappears. FSL `mcflirt` and `mri_coreg` also failed in our test. Registering each run to the anatomy works, and agrees with the LayNii motion correction (`3dAllineate` with a mask) to 0.1 to 0.4 mm on average.
 
+## Disk space
+
+50 GB of free space: 4 GB for the input data, 35 GB for the results, and some space for temporary files. The software needs another 22 GB (FreeSurfer 14 GB, FSL 8 GB).
+
 ## Software
 
 - FreeSurfer 7.4.1, with a license file. It contains the AFNI motion correction (`3dvolreg.afni`). A separate AFNI installation is not needed.

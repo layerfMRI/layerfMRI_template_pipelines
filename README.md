@@ -73,6 +73,19 @@ Practical lessons that came up in all three pipelines:
 - **Discussion platform for the real needs in layer-fMRI:** agreement across three independent pipelines lets experts discuss good quality-control principles and develop artifact-hunting skills.
 - **Towards a layer-fMRIPrep:** the same dataset analysed by 7 expert labs allows the field, for the first time, to identify and address the main challenges towards a potential fMRIPrep-like pipeline for layer-fMRI.
 
+## Disk space
+
+Free space that each pipeline needs on your computer, measured with this dataset. You only need the pipeline that you want to use.
+
+| Pipeline | Input data | Results | Recommended free space | Software (in addition) |
+|---|---|---|---|---|
+| LayNii + AFNI | 4 GB | 10 GB | **20 GB** | 3 GB (AFNI, R, LayNii) |
+| FreeSurfer + FSL | 4 GB | 35 GB | **50 GB** | 22 GB (FreeSurfer 14 GB, FSL 8 GB) |
+| BrainVoyager EDU, BOLD only | 4 GB | 20 GB | **30 GB** | 2 GB, including the installer |
+| BrainVoyager EDU, BOLD and VASO | 4 GB | 40 GB | **50 GB** | 2 GB, including the installer |
+
+If you download zip files, you need the space of the zip file as well until you delete it. The results can be deleted; the pipelines create them again.
+
 ## How to use it
 
 Download the data, pick the software you use or want to learn, and follow the video with the scripts open. The numbered scripts in each folder run in order, and the intermediate files let you start at any step. If you are developing a new method, this dataset gives you a reference with known expected results from three independent pipelines. Developers of other layer-fMRI tools are welcome to contribute pipelines for the same data.

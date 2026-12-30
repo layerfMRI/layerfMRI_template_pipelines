@@ -50,10 +50,6 @@ for row, contrast in zip(axes, ["BOLD", "VASO"]):
         low, high = ax.get_ylim()
         ax.set_ylim(low, high + 0.32 * (high - low))    # space for the legend
         ax.legend(loc="upper left", fontsize=9)
-    x, reference = differences["LayNii"]
-    for pipeline in ("FreeSurfer", "BrainVoyager"):
-        y = np.interp(differences[pipeline][0], x, reference)
-        print(contrast, "early - late, correlation with LayNii:", pipeline, round(np.corrcoef(y, differences[pipeline][1])[0, 1], 2))
 fig.text(0.5, 0.01, "Error bars: standard error of the 6 runs. BrainVoyager: average of runs 3 to 6, VASO without the outermost layer.", ha="center")
 fig.tight_layout(rect=(0, 0.03, 1, 1))
 fig.savefig("comparison_time_points_three_pipelines.png", dpi=90)
