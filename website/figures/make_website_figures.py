@@ -1,6 +1,5 @@
 """Website version of figure 2: the example images only, without the profiles (panel B).
-Input: ohbm_abstract/figures/figure2_2x.png. pipeline_figure_*.png in this folder is the
-pipeline figure of the abstract with the Zenodo DOI in the last line."""
+Input: ohbm_abstract/figures/figure2_2x.png."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 here = Path(__file__).parent
