@@ -110,7 +110,7 @@ Download the data, pick the software you use or want to learn, open the manual o
 
 ## Acknowledgements
 
-This project started with the third layer-fMRI hands-on course at CMRR in Minneapolis (October 2025), organised by Jonathan Polimeni, Luca Vizioli and Renzo Huber. Thanks to all the experts who shared their time and pipelines, and to Paul Taylor and Gang Chen for their help. Funding: 1R01CA296008-01A1, 2R01EY030434-06, P41EB030006, S10OD032125.
+This project started with the third layer-fMRI hands-on course at CMRR in Minneapolis (October 2025), organised by Luca Vizioli. Thanks to all the experts who shared their time and pipelines, and to Paul Taylor and Gang Chen for their help. Funding: 1R01CA296008-01A1, 2R01EY030434-06, P41EB030006, S10OD032125.
 
 ## License
 
