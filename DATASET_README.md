@@ -2,7 +2,7 @@
 
 A single-subject 7T layer-fMRI dataset collected so that **every major layer-fMRI analysis package can run on the same data**. It contains VASO and BOLD functional runs, a range of anatomical references, and the scripts and intermediate results that software experts produced when they analysed it in LayNii/AFNI, BrainVoyager and FreeSurfer.
 
-- **Data (DOI):** https://doi.org/10.5281/zenodo.17298901 (Zenodo, CC BY 4.0)
+- **Data (CC BY 4.0):** [Zenodo](https://doi.org/10.5281/zenodo.17298901), [Harvard Dataverse](https://doi.org/10.7910/DVN/UPJZZS), [Dropbox](https://www.dropbox.com/scl/fo/xx72q9om8tx2lg785j9ux/ADBT4UmsvyEd2_UKCJhCeag?rlkey=n7i91qrasicp4m6npub22xt3y&dl=0), [Google Drive](https://drive.google.com/drive/folders/18joR_Kvil9OK13lZNMmbfOj_WYnETxqU?usp=sharing)
 - **Note:** sections 3 to 5 describe the folders and scripts of the October 2025 release. The current release (December 2026) has one zip file per pipeline, each with its own manual.
 - **Video tutorials:** [2025 layer fMRI educational workshop playlist](https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj)
 - **Background:** https://layerfmri.com

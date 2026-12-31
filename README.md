@@ -9,7 +9,7 @@ Contributors: Renzo Huber, Alessandra Pizzuti, Anna I. Blazejewska, Omer Faruk G
 ## Resources
 
 - **Code, scan protocols and documentation:** this repository
-- **Data (Zenodo, CC BY 4.0):** [doi.org/10.5281/zenodo.17298901](https://doi.org/10.5281/zenodo.17298901)
+- **Data (CC BY 4.0):** [Zenodo](https://doi.org/10.5281/zenodo.17298901), [Harvard Dataverse](https://doi.org/10.7910/DVN/UPJZZS), [Dropbox](https://www.dropbox.com/scl/fo/xx72q9om8tx2lg785j9ux/ADBT4UmsvyEd2_UKCJhCeag?rlkey=n7i91qrasicp4m6npub22xt3y&dl=0), [Google Drive](https://drive.google.com/drive/folders/18joR_Kvil9OK13lZNMmbfOj_WYnETxqU?usp=sharing)
 - **Click-along videos:** [LayNii/AFNI](https://www.youtube.com/watch?v=kHWwG-Fol2U) (Renzo Huber), [BrainVoyager](https://www.youtube.com/watch?v=jUY2ReXz3PQ) (Rainer Goebel); all lectures and videos are in the [YouTube playlist](https://youtube.com/playlist?list=PLuA0pYRPZ4uCCNYSkD8D6pv5hoW7CMMVj)
 - **Background lectures:** [layer-fMRI overview](https://www.youtube.com/watch?v=d-WQmsbF1mo) (Jonathan Polimeni), [FreeSurfer for laminar fMRI](https://www.youtube.com/watch?v=ACMCMQadYaM) (Anna Blazejewska and Jonathan Polimeni)
 - **Free BrainVoyager EDU version** that works with this dataset: [brainvoyager.com/downloads](https://brainvoyager.com/downloads/brainvoyager/)
@@ -21,7 +21,7 @@ Layer-fMRI studies are growing rapidly. However, the methods are complex, study 
 
 So we asked experts to analyse the same representative layer-fMRI dataset with three independent pipelines: LayNii/AFNI, BrainVoyager and FreeSurfer. This serves as a **“Rosetta Stone” of layer-fMRI analysis**: the same data translated into three analysis languages, showing that different procedures yield the same result. And it is free training material for newcomers. All data, scripts, intermediate results and click-along video tutorials are openly available.
 
-![One template dataset, three expert pipelines](ohbm_abstract/figures/pipeline_figure_1000px.png)
+![One template dataset, three expert pipelines](website/figures/pipeline_figure_1000px.png)
 
 *One template dataset, three parallel analysis pipelines. Rows show the processing stages and the choice each pipeline made; all three converge on cortical depth profiles.*
 
@@ -33,7 +33,7 @@ So we asked experts to analyse the same representative layer-fMRI dataset with t
 - **Intermediate and final results** from every pipeline: motion-corrected runs, activation maps, segmentations, layer files, profiles and statistics.
 - **Other datasets worth browsing:** 0.3 mm BOLD, 2D multiband, Philips and whole-brain VASO data.
 
-The imaging data are **not** in this repository. Download them (CC BY 4.0) from [Zenodo](https://doi.org/10.5281/zenodo.17298901). There is one zip file per pipeline (`LayNii.zip`, `FreeSurfer.zip`, `BrainVoyager.zip`) with the data, the scripts and the manual. The BrainVoyager files work with the free BrainVoyager EDU version.
+The imaging data are **not** in this repository. Download them (CC BY 4.0) from [Zenodo](https://doi.org/10.5281/zenodo.17298901), [Harvard Dataverse](https://doi.org/10.7910/DVN/UPJZZS), [Dropbox](https://www.dropbox.com/scl/fo/xx72q9om8tx2lg785j9ux/ADBT4UmsvyEd2_UKCJhCeag?rlkey=n7i91qrasicp4m6npub22xt3y&dl=0) or [Google Drive](https://drive.google.com/drive/folders/18joR_Kvil9OK13lZNMmbfOj_WYnETxqU?usp=sharing). There is one zip file per pipeline (`LayNii.zip`, `FreeSurfer.zip`, `BrainVoyager.zip`) with the data, the scripts and the manual. The BrainVoyager files work with the free BrainVoyager EDU version.
 
 ## Three pipelines, three experts
 
@@ -96,7 +96,7 @@ Download the data, pick the software you use or want to learn, open the manual o
 - `KNOWN_ISSUES.md`: known errors in the 2025 scripts and the shared data, and how they were fixed.
 - `DATAVERSE_DESCRIPTION.md`: suggested text for the Dataverse record.
 - `scan_parameter_protocols/`: Siemens protocol exports (`.exar1`, with `.exar1-journal`) and PDF printouts for the functional session (`20250219_SRA`) and the structural session (`STRUCTURAL_REFERENCE_SCANS`). The `.exar1` files can be imported on a Siemens scanner (XA software).
-- `other_datasets_worth_browsing/`: protocol printouts for two of the additional datasets (0.3 mm BOLD, whole-brain VASO). The images are in `other_datasets_worth_browsing.zip` on Zenodo.
+- `other_datasets_worth_browsing/`: protocol printouts for two of the additional datasets (0.3 mm BOLD, whole-brain VASO). The images are in `other_datasets_worth_browsing.zip` of the dataset.
 - `show_room/`: example images of the expected results, and figures that compare the pipelines (`compare_pipelines.py`, `make_comparison_figures.py`). The [layer profiles of all three pipelines](show_room/comparison_layer_profiles_three_pipelines.png) are in one figure, and so are the [early and late profiles](show_room/comparison_time_points_three_pipelines.png) (`compare_time_points.py`). These scripts need Python and the results of the pipelines; the pipelines themselves do not need Python.
 - `LayNii/`, `Freesurfer/`: the revised pipelines (December 2026), each with a manual and a README. Both process VASO and BOLD from the raw runs to layer profiles in the same ROI, a sulcus in V1. Each pipeline runs on its own: the ROI comes ready to use for both.
 - `data_from_scanner/`, `structural_reference/`: DICOM conversion and defacing, as done for the shared dataset.
@@ -104,7 +104,7 @@ Download the data, pick the software you use or want to learn, open the manual o
 - `archive/scripts_2025/`: the scripts as used in the October 2025 course and shown in the videos. The Dataverse release contains these versions. They have the errors listed in `KNOWN_ISSUES.md`.
 - `archive/` (other folders): even earlier versions of the LayNii/AFNI scripts.
 - `ohbm_abstract/`: OHBM abstract draft and the scripts that make the pipeline and profile figures. `ohbm_abstract_body.txt` is an early draft.
-- `website/`: the layerfmri.com post for this project (WordPress block HTML), published at [layerfmri.com/rosettastone](https://layerfmri.com/rosettastone/).
+- `website/`: the layerfmri.com post for this project (WordPress block HTML) and its figures, published at [layerfmri.com/rosettastone](https://layerfmri.com/rosettastone/).
 
 `LayNii/optional/NIFTI_NORDIC.m` is the NORDIC denoising code by Steen Moeller (CMRR), included as shared in the dataset release. See https://github.com/SteenMoeller/NORDIC_Raw for the current version and its license.
 

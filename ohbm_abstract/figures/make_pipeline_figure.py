@@ -139,7 +139,7 @@ text(res_x + res_w / 2, y + 41, "BOLD rises toward surface · VASO without super
      13.5, fill="#d0d7de", anchor="middle")
 text(M, y + 29, "Shared|result", 15, "bold", MUTED)
 y += 58 + 24
-text(M, y, "Open data (CC BY 4.0): doi:10.5281/zenodo.17298901 · scripts · intermediate files · video tutorials",
+text(M, y, "Open data (CC0): doi:10.7910/DVN/UPJZZS · scripts · intermediate files · video tutorials",
      13, fill=MUTED)
 H = round(y + 18)
 

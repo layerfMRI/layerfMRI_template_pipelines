@@ -4,6 +4,8 @@ The analysis is done in the graphical interface of BrainVoyager. It works with t
 
 **Start here: [open the manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html)** in your browser. It has 18 steps from the raw data to layer profiles of BOLD (steps 1 to 15) and VASO (steps 16 and 17), and a comparison of early, late and post-stimulus profiles (step 18). Each step has a short version and click-along screenshots that you can open. It follows the [video tutorial](https://www.youtube.com/watch?v=jUY2ReXz3PQ) by Rainer Goebel.
 
+**Data:** `BrainVoyager.zip` from [Zenodo](https://doi.org/10.5281/zenodo.17298901), [Harvard Dataverse](https://doi.org/10.7910/DVN/UPJZZS), [Dropbox](https://www.dropbox.com/scl/fo/xx72q9om8tx2lg785j9ux/ADBT4UmsvyEd2_UKCJhCeag?rlkey=n7i91qrasicp4m6npub22xt3y&dl=0) or [Google Drive](https://drive.google.com/drive/folders/18joR_Kvil9OK13lZNMmbfOj_WYnETxqU?usp=sharing).
+
 | File | Content |
 |---|---|
 | `BrainVoyager_manual.html` | The manual as one file. Download it to use it offline (GitHub does not display it here). |

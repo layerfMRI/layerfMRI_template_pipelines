@@ -1,7 +1,7 @@
 <!-- layerfmri.com post (WordPress block HTML), published as post 5517:
      https://layerfmri.com/2026/12/27/rosettastone/ (short: layerfmri.com/rosettastone)
      Title: Rosetta Stone of layer-fMRI analyses: Dataset resource with three open processing pipelines
-     Categories: field, tutorials. Figures: media IDs 5539 (pipelines), 5516 (examples and profiles), 5536 (layer profiles, revised) and 5537 (early and late response). -->
+     Categories: field, tutorials. Figures: media IDs 5539 (pipelines), 5541 (example images), 5536 (layer profiles) and 5537 (early and late response). -->
 
 <!-- wp:paragraph -->
 <p>Layer-fMRI studies are growing rapidly. However, the methods are complex, study quality varies widely, and analyses are hard to compare, because every software package requires different inputs (whole-brain T1-weighted images, distortion-matched anatomy, ...) and makes different assumptions. Even experts may not appreciate all the differences. This has led to distracting discussions about analysis details, and about whether differences between studies reflect true neurophysiological effects or merely analysis choices.</p>
@@ -33,7 +33,11 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Data (Zenodo, CC BY 4.0):</strong> <a href="https://doi.org/10.5281/zenodo.17298901">doi.org/10.5281/zenodo.17298901</a></li>
+<li><strong>Data (CC BY 4.0):</strong> <a href="https://doi.org/10.5281/zenodo.17298901">Zenodo</a>, <a href="https://doi.org/10.7910/DVN/UPJZZS">Harvard Dataverse</a>, <a href="https://www.dropbox.com/scl/fo/xx72q9om8tx2lg785j9ux/ADBT4UmsvyEd2_UKCJhCeag?rlkey=n7i91qrasicp4m6npub22xt3y&amp;dl=0">Dropbox</a>, <a href="https://drive.google.com/drive/folders/18joR_Kvil9OK13lZNMmbfOj_WYnETxqU?usp=sharing">Google Drive</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Step-by-step manuals with pictures:</strong> <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/LayNii/LayNii_manual.html">LayNii</a>, <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html">FreeSurfer</a>, <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html">BrainVoyager</a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -76,7 +80,7 @@
 <!-- /wp:list -->
 
 <!-- wp:paragraph -->
-<p>The data are free to download under CC BY 4.0: <a href="https://doi.org/10.5281/zenodo.17298901">doi.org/10.5281/zenodo.17298901</a>. The BrainVoyager files work with the free BrainVoyager EDU version.</p>
+<p>The data are free to download under CC BY 4.0 from <a href="https://doi.org/10.5281/zenodo.17298901">Zenodo</a>, <a href="https://doi.org/10.7910/DVN/UPJZZS">Harvard Dataverse</a>, <a href="https://www.dropbox.com/scl/fo/xx72q9om8tx2lg785j9ux/ADBT4UmsvyEd2_UKCJhCeag?rlkey=n7i91qrasicp4m6npub22xt3y&amp;dl=0">Dropbox</a> or <a href="https://drive.google.com/drive/folders/18joR_Kvil9OK13lZNMmbfOj_WYnETxqU?usp=sharing">Google Drive</a>. The BrainVoyager files work with the free BrainVoyager EDU version.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -131,8 +135,8 @@ https://www.youtube.com/watch?v=d-WQmsbF1mo
 <p>All pipelines detected robust BOLD and VASO responses in stimulated V1, with negative responses in the surround. The pipelines made different choices at nearly every step: run selection (one pipeline excluded the high-motion runs 1-2), anatomical reference, volume- versus surface-based depth definition, and layering scheme. Still, the three approaches produced consistent depth profiles: BOLD responses increased toward the pial surface, VASO profiles lacked this superficial bias, and the BOLD post-stimulus undershoot was dominated by superficial depths.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:image {"id":5516,"sizeSlug":"full","linkDestination":"media"} -->
-<figure class="wp-block-image size-full"><a href="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig2_examples_profiles.png"><img src="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig2_examples_profiles.png" alt="" class="wp-image-5516"/></a><figcaption class="wp-element-caption">(A) Example images from each pipeline (columns): anatomical reference, exemplary layerification and BOLD activation in the occipital lobe. (B) Cross-pipeline results: BOLD (solid) and inverse VASO (dashed) depth profiles on a common axis (a.u.); error bars show systematic error across runs.</figcaption></figure>
+<!-- wp:image {"id":5541,"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig2_example_images.png"><img src="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig2_example_images.png" alt="" class="wp-image-5541"/></a><figcaption class="wp-element-caption">Example images from each pipeline (columns): anatomical reference, exemplary layerification and BOLD activation in the occipital lobe.</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph -->
@@ -140,15 +144,15 @@ https://www.youtube.com/watch?v=d-WQmsbF1mo
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Update December 2026: revised pipelines</h3>
+<h3 class="wp-block-heading">Analyzing layer responses and response modulations in the same ROI</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>All three pipelines were revised. Each one now analyses BOLD and VASO in the same region of interest, a sulcus in V1, and has a step-by-step manual with pictures: <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/LayNii/LayNii_manual.html">LayNii</a>, <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html">FreeSurfer</a> and <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html">BrainVoyager</a>.</p>
+<p>Following a pictured step-by-step manual of <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/LayNii/LayNii_manual.html">LayNii</a>, <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html">FreeSurfer</a> and <a href="https://layerfmri.github.io/layerfMRI_template_pipelines/Brain_Voyager/BrainVoyager_manual.html">BrainVoyager</a> with a matched ROI across software pipelines provides consistent main responses for BOLD with a ramping profile towards the surface and for VASO with an inverted U-shape.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:image {"id":5536,"sizeSlug":"full","linkDestination":"media"} -->
-<figure class="wp-block-image size-full"><a href="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig3_layer_profiles_three_pipelines.png"><img src="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig3_layer_profiles_three_pipelines.png" alt="BOLD and VASO layer profiles of LayNii, FreeSurfer and BrainVoyager" class="wp-image-5536"/></a><figcaption class="wp-element-caption">Layer profiles of the revised pipelines in the same region of interest. LayNii and FreeSurfer use runs 1 to 6. BrainVoyager uses runs 3 to 6, and VASO is shown without the outermost layer.</figcaption></figure>
+<figure class="wp-block-image size-full"><a href="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig3_layer_profiles_three_pipelines.png"><img src="https://layerfmri.com/wp-content/uploads/2026/12/rosetta_fig3_layer_profiles_three_pipelines.png" alt="BOLD and VASO layer profiles of LayNii, FreeSurfer and BrainVoyager" class="wp-image-5536"/></a><figcaption class="wp-element-caption">Layer profiles of the three pipelines in the same region of interest, a sulcus in V1. LayNii and FreeSurfer use runs 1 to 6. BrainVoyager uses runs 3 to 6, and VASO is shown without the outermost layer.</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->

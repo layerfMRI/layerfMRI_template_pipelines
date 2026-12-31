@@ -4,6 +4,8 @@ Surface-based layer analysis. The scripts were rewritten in December 2026. The o
 
 **Start here: [open the manual](https://layerfmri.github.io/layerfMRI_template_pipelines/Freesurfer/FreeSurfer_manual.html)** in your browser. It shows each step with the command, a picture of the result and how to check it. The file is `FreeSurfer_manual.html` (GitHub does not display it here; download it to use it offline).
 
+**Data:** `FreeSurfer.zip` from [Zenodo](https://doi.org/10.5281/zenodo.17298901), [Harvard Dataverse](https://doi.org/10.7910/DVN/UPJZZS), [Dropbox](https://www.dropbox.com/scl/fo/xx72q9om8tx2lg785j9ux/ADBT4UmsvyEd2_UKCJhCeag?rlkey=n7i91qrasicp4m6npub22xt3y&dl=0) or [Google Drive](https://drive.google.com/drive/folders/18joR_Kvil9OK13lZNMmbfOj_WYnETxqU?usp=sharing).
+
 ## Folder layout
 
 ```
